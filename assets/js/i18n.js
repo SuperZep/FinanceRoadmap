@@ -13,13 +13,13 @@
   function money(n, digits) {
     const d = digits == null ? (Math.abs(n) >= 100 || Number.isInteger(n) ? 0 : 2) : digits;
     return new Intl.NumberFormat(lang === 'it' ? 'it-IT' : 'en-IE', {
-      style: 'currency', currency: 'EUR', minimumFractionDigits: d, maximumFractionDigits: d,
+      style: 'currency', currency: 'EUR', minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always',
     }).format(n);
   }
 
   function num(n, digits) {
     return new Intl.NumberFormat(lang === 'it' ? 'it-IT' : 'en-IE', {
-      maximumFractionDigits: digits == null ? 1 : digits,
+      maximumFractionDigits: digits == null ? 1 : digits, useGrouping: 'always',
     }).format(n);
   }
 

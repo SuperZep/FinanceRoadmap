@@ -195,7 +195,8 @@
         <div class="big-number">🔒</div>
         <h2>${tr(L('Lezione ancora chiusa', 'Lesson still locked'))}</h2>
         <p>${tr(L(`Supera il quiz della lezione ${cfg.id - 1} con almeno l'80% per aprirla.`, `Pass the lesson ${cfg.id - 1} quiz with at least 80% to open it.`))}</p>
-        <a class="btn primary block" href="lesson-${cfg.id - 1}.html">${tr(L('Vai alla lezione ', 'Go to lesson '))}${cfg.id - 1}</a>
+        ${cfg.prevHref === null ? `<p class="small muted">${tr(L(`La lezione ${cfg.id - 1} arriverà presto.`, `Lesson ${cfg.id - 1} is coming soon.`))}</p>`
+          : `<a class="btn primary block" href="${cfg.prevHref || `lesson-${cfg.id - 1}.html`}">${tr(L('Vai alla lezione ', 'Go to lesson '))}${cfg.id - 1}</a>`}
         <a class="btn block" style="margin-top:10px" href="index.html">${tr(L('Mappa del corso', 'Course map'))}</a></section>`;
       el.innerHTML = locked();
       I18N.onChange(() => { el.innerHTML = locked(); });

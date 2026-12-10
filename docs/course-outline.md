@@ -1,6 +1,6 @@
 # Investitore Junior / Junior Investor: outline del corso
 
-> Bozza 2 (10 dicembre 2026): aggiunte le lezioni 10 e 11 su richiesta di Giuseppe. Da rivedere con Giuseppe prima di costruire il sito.
+> Bozza 3 (10 dicembre 2026): aggiunte le lezioni 10 e 11 e la lezione 12 su cripto e assicurazioni, su richiesta di Giuseppe. La lezione finale diventa la 13.
 
 ## Principi del corso
 
@@ -14,7 +14,7 @@
   5. **Quiz finale** (3-5 min): 8-10 domande. Superato con l'**80%**. Si può ripetere, con domande mescolate e nuove varianti. **La lezione successiva si sblocca solo superando il quiz** (deciso da Giuseppe).
 - **Ripetizione fino ad assimilazione:** ogni concetto chiave ha un "mazzo" di domande. Le domande sbagliate tornano nei ripassi delle lezioni successive finché lo studente non risponde giusto 2 volte di fila.
 - **Divertimento:** punti (monete virtuali), un salvadanaio-avatar che cresce, badge per ogni lezione, serie di giorni consecutivi.
-- **Diploma "Investitore Junior":** si sblocca superando tutti i quiz e l'esame finale (lezione 12) con almeno l'80%. PDF con nome, data e punteggio.
+- **Diploma "Investitore Junior":** si sblocca superando tutti i quiz e l'esame finale (lezione 13) con almeno l'80%. PDF con nome, data e punteggio.
 - **Per il docente:** ogni quiz salva punteggio, tentativi, tempo e risposte sbagliate, così Giuseppe vede chi è in difficoltà e su quali concetti.
 - **Nota di prudenza:** il corso è educativo. Non consiglia prodotti specifici e non fa nomi di banche, app o titoli da comprare.
 
@@ -33,7 +33,8 @@
 | 9 | Rischio, diversificazione e truffe | Risk, diversification and scams | diversificazione, orizzonte temporale, emozioni, truffe e "guadagni facili" | 7, 8 |
 | 10 | Rischio, asset e tassi d'interesse | Risk, assets and interest rates | classi di asset, FED e BCE, aspettative sui tassi, come si muove il denaro | 7, 8, 9 |
 | 11 | Le scuole di pensiero sul portafoglio | Schools of thought in portfolio management | gestione passiva vs attiva, value vs growth, portafoglio 60/40, all-weather, ribilanciamento | 8, 9, 10 |
-| 12 | Il tuo piano da Investitore Junior | Your Junior Investor plan | piano personale, ripasso generale, esame finale | 1-11 |
+| 12 | Cripto e assicurazioni | Crypto and insurance | cos'è una cripto, volatilità, chiavi e wallet, truffe cripto, assicurazione, premio, franchigia, massimale, polizze utili ai giovani | 3, 6, 7 |
+| 13 | Il tuo piano da Investitore Junior | Your Junior Investor plan | piano personale, ripasso generale, esame finale | 1-12 |
 
 ## Le lezioni
 
@@ -270,7 +271,37 @@
 
 ---
 
-### Lezione 12. Il tuo piano da Investitore Junior / Your Junior Investor plan
+### Lezione 12. Cripto e assicurazioni / Crypto and insurance
+
+**Obiettivi:** alla fine lo studente sa
+- spiegare in parole semplici cos'è una criptovaluta (moneta digitale registrata su una blockchain, senza una banca o uno Stato dietro);
+- capire che le cripto sono molto volatili: possono salire o crollare del 50% e più in poco tempo;
+- sapere cosa sono chiave privata, wallet e "seed phrase", e che chi le possiede controlla i soldi (se le perdi, nessuno può aiutarti);
+- riconoscere le truffe cripto più comuni (raddoppio garantito, finti influencer, rendimenti "al giorno");
+- spiegare come funziona un'assicurazione: tanti pagano poco (premio) per coprire i pochi che hanno un danno grande;
+- conoscere premio, franchigia e massimale e le polizze più utili da giovani (RC del motorino, viaggio, responsabilità civile).
+
+**Concetti chiave:** criptovaluta, blockchain, volatilità, chiave privata, seed phrase, wallet, exchange, MiCA (regole UE), truffa del "raddoppio", assicurazione, trasferimento del rischio, premio, franchigia, massimale, RC.
+
+**Gioco 1: "Le montagne russe"** 1.000 € virtuali seguono per 12 mesi un percorso simulato: un fondo diversificato e una cripto. Lo studente preme "Simula un anno" più volte e vede quanto può essere diverso il risultato.
+
+**Gioco 2: "Truffa cripto o no?"** Post social finti scritti per il corso: lo studente decide se sono truffe.
+
+**Gioco 3: "La piscina dei rischi"** 100 ragazzi pagano 20 € l'anno per assicurare il telefono; uno slider sceglie quanti telefoni si rompono e si vede se la "piscina" basta. Poi "Assicuro o no?": quali rischi conviene assicurare (grandi e rari) e quali coprire con il fondo emergenze (piccoli).
+
+**Esempi di domande del quiz:**
+1. Una cripto è salita del 300% in un mese. Cosa ti dice sul prossimo mese? *(Niente: può anche crollare.)*
+2. Chi può chiederti la seed phrase del tuo wallet? *(Nessuno, mai.)*
+3. Riparazione da 250 €, franchigia 50 €. Quanto paga l'assicurazione? *(200 €.)*
+4. Conviene assicurare un paio di cuffie da 30 €? *(Di solito no: meglio il fondo emergenze.)*
+
+**Ripassa (lezioni 3, 6, 7):** fondo emergenze, debiti, rischio e rendimento.
+
+**Nota:** in Italia le piattaforme cripto sono per maggiorenni. La lezione spiega e mette in guardia, non invita a comprare.
+
+---
+
+### Lezione 13. Il tuo piano da Investitore Junior / Your Junior Investor plan
 
 **Obiettivi:**
 - mettere insieme budget, risparmio, debito e investimenti in un piano personale;
@@ -280,23 +311,23 @@
 
 **Gioco: "La vita in 10 anni"** Un percorso a bivi: dai 16 ai 26 anni lo studente prende decisioni (lavoretto estivo, primo stipendio, telefono a rate, fondo emergenze, primo investimento). Ogni scelta usa un concetto del corso; alla fine vede la sua situazione e una "pagella finanziaria". Poi compila il proprio piano (obiettivo, budget, quanto risparmiare) e può scaricarlo.
 
-**Esame finale:** 20 domande pescate da tutte le lezioni (1-11), con prevalenza dei concetti dove lo studente ha sbagliato di più. Superato con l'80%. Si può ripetere dopo un ripasso guidato.
+**Esame finale:** 20 domande pescate da tutte le lezioni (1-12), con prevalenza dei concetti dove lo studente ha sbagliato di più. Superato con l'80%. Si può ripetere dopo un ripasso guidato.
 
 **Diploma:** al superamento si genera il PDF "Diploma di Investitore Junior / Junior Investor Diploma" con nome, data e punteggio.
 
-**Ripassa:** lezioni 1-11.
+**Ripassa:** lezioni 1-12.
 
 ## Glossario (bozza)
 
-Ogni lezione aggiunge parole a un glossario bilingue sempre consultabile: bisogno / need, desiderio / want, costo-opportunità / opportunity cost, budget, entrate / income, uscite / expenses, fondo emergenze / emergency fund, conto corrente / current account, IBAN, commissione / fee, lordo / gross, netto / net, interesse / interest, TAN / nominal rate, TAEG / APR, interesse composto / compound interest, inflazione / inflation, azione / stock, obbligazione / bond, ETF, diversificazione / diversification, schema Ponzi / Ponzi scheme, classe di asset / asset class, banca centrale / central bank, tasso di riferimento / policy rate, aspettative / expectations, gestione passiva / passive investing, gestione attiva / active investing, ribilanciamento / rebalancing.
+Ogni lezione aggiunge parole a un glossario bilingue sempre consultabile: bisogno / need, desiderio / want, costo-opportunità / opportunity cost, budget, entrate / income, uscite / expenses, fondo emergenze / emergency fund, conto corrente / current account, IBAN, commissione / fee, lordo / gross, netto / net, interesse / interest, TAN / nominal rate, TAEG / APR, interesse composto / compound interest, inflazione / inflation, azione / stock, obbligazione / bond, ETF, diversificazione / diversification, schema Ponzi / Ponzi scheme, criptovaluta / cryptocurrency, chiave privata / private key, assicurazione / insurance, premio / premium, franchigia / deductible, massimale / coverage limit, classe di asset / asset class, banca centrale / central bank, tasso di riferimento / policy rate, aspettative / expectations, gestione passiva / passive investing, gestione attiva / active investing, ribilanciamento / rebalancing.
 
 ## Decisioni prese
 
 - Le lezioni si sbloccano solo superando il quiz della lezione precedente (80%).
 - Il prototipo (passo 2) è la **lezione 7, L'interesse composto**.
-- Aggiunte da Giuseppe: lezione 10 (rischio, asset e tassi FED/BCE) e lezione 11 (scuole di pensiero sul portafoglio).
+- Aggiunte da Giuseppe: lezione 10 (rischio, asset e tassi FED/BCE), lezione 11 (scuole di pensiero sul portafoglio) e lezione 12 (cripto e assicurazioni). La lezione finale con l'esame diventa la 13.
 
 ## Domande ancora aperte
 
-1. Vuoi aggiungere altri temi (per esempio cripto, assicurazioni, pensione, Erasmus e studio all'estero)?
+1. Vuoi aggiungere altri temi (per esempio pensione, Erasmus e studio all'estero)?
 2. Gli esempi in euro e con regole italiane (IRPEF, busta paga) vanno bene anche nella versione inglese, o preferisci esempi più generici in inglese?

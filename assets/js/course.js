@@ -1,4 +1,4 @@
-/* Mappa del corso: 12 lezioni. Esistono le lezioni 1-7. */
+/* Mappa del corso: 13 lezioni. Esistono le lezioni 1-7 e 12. */
 (function () {
   const L = (it, en) => ({ it, en });
   window.COURSE = [
@@ -13,6 +13,7 @@
     { id: 9, icon: '🛡️', title: L('Rischio, diversificazione e truffe', 'Risk, diversification and scams') },
     { id: 10, icon: '🌡️', title: L('Rischio, asset e tassi d\'interesse', 'Risk, assets and interest rates') },
     { id: 11, icon: '🧭', title: L('Le scuole di pensiero sul portafoglio', 'Schools of thought in portfolio management') },
-    { id: 12, icon: '🎓', title: L('Il tuo piano da Investitore Junior', 'Your Junior Investor plan') },
+    { id: 12, icon: '🪙', href: 'lesson-12.html', title: L('Cripto e assicurazioni', 'Crypto and insurance') },
+    { id: 13, icon: '🎓', title: L('Il tuo piano da Investitore Junior', 'Your Junior Investor plan') },
   ];
 })();

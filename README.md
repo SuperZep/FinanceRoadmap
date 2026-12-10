@@ -8,7 +8,7 @@ Interactive personal-finance course for teenagers (14-19), in Italian and Englis
 
 Sito statico (HTML, CSS, JavaScript senza librerie), pronto per GitHub Pages. Apri `index.html`.
 
-Lezioni pronte: **1-7** (scelte, budget, risparmio, conto e carte, stipendio e tasse, debiti, interesse composto). Ogni lezione si apre solo superando il quiz della precedente; il docente può vederla comunque aggiungendo `?anteprima` all'indirizzo (es. `lesson-6.html?anteprima`).
+Lezioni pronte: **1-7** (scelte, budget, risparmio, conto e carte, stipendio e tasse, debiti, interesse composto) e **12** (cripto e assicurazioni). Il corso ora ha 13 lezioni: la finale con l'esame è la 13. Ogni lezione si apre solo superando il quiz della precedente; il docente può vederla comunque aggiungendo `?anteprima` all'indirizzo (es. `lesson-6.html?anteprima`).
 
 - `index.html`: percorso del corso, nome e codice classe, monete, serie di giorni, mazzo di ripasso.
 - `lesson-N.html` + `assets/js/lessonN.js`: i passi di ogni lezione (gancio, spiegazione, gioco...).

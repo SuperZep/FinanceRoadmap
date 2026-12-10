@@ -38,7 +38,7 @@ create unique index if not exists students_class_nick on public.students (class_
 create table if not exists public.quiz_results (
   id uuid primary key,
   student_id uuid not null references public.students(id) on delete cascade,
-  lesson_id int not null check (lesson_id between 1 and 12),
+  lesson_id int not null check (lesson_id between 1 and 13),
   attempt int not null default 1,
   score int not null check (score >= 0),
   total int not null check (total between 1 and 50 and score <= total),
@@ -217,3 +217,8 @@ grant execute on function public.join_class(text, text, text, text, text),
   public.submit_results(text, jsonb, int, int), public.get_leaderboard(text),
   public.create_class(text, text, text), public.teacher_results(text, text),
   public.teacher_remove_student(text, text, uuid) to anon, authenticated;
+
+-- Dicembre 2026: il corso passa a 13 lezioni (la 12 è cripto e assicurazioni).
+-- Per un database creato prima, questo allarga il controllo sul numero di lezione.
+alter table public.quiz_results drop constraint if exists quiz_results_lesson_id_check;
+alter table public.quiz_results add constraint quiz_results_lesson_id_check check (lesson_id between 1 and 13);

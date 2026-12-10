@@ -15,15 +15,15 @@
       <span class="sparkle" style="right:96px;top:12px">✨</span>
       <span class="sparkle" style="right:18px;top:96px;animation-delay:1s">💰</span>
       <h1 id="hello"></h1>
-      <p data-it="12 lezioni brevi su soldi, risparmio e investimenti. Ogni lezione ha un gioco e un quiz: superalo con l'80% per sbloccare la successiva."
-         data-en="12 short lessons about money, saving and investing. Each lesson has a game and a quiz: pass it with 80% to unlock the next one."></p>
+      <p data-it="13 lezioni brevi su soldi, risparmio e investimenti. Ogni lezione ha un gioco e un quiz: superalo con l'80% per sbloccare la successiva."
+         data-en="13 short lessons about money, saving and investing. Each lesson has a game and a quiz: pass it with 80% to unlock the next one."></p>
       <div class="stats">
         <div class="stat"><b id="st-coins">0</b><span data-it="monete" data-en="coins"></span></div>
         <div class="stat"><b id="st-streak">0</b><span data-it="giorni di fila" data-en="day streak"></span></div>
         <div class="stat"><b id="st-passed">0</b><span data-it="lezioni superate" data-en="lessons passed"></span></div>
       </div>
       <div class="diploma-bar">
-        <div class="lbl"><span>🎓 <span data-it="Verso il diploma" data-en="Towards your diploma"></span></span><span id="dip-count">0/12</span></div>
+        <div class="lbl"><span>🎓 <span data-it="Verso il diploma" data-en="Towards your diploma"></span></span><span id="dip-count">0/13</span></div>
         <div class="track"><div id="dip-fill" style="width:0"></div></div>
       </div>
     </section>
@@ -53,7 +53,7 @@
 
     <section class="card">
       <h2 data-it="Il tuo percorso 🗺️" data-en="Your path 🗺️"></h2>
-      <p class="small muted" data-it="Sono pronte le lezioni da 1 a 7. Le altre arriveranno presto." data-en="Lessons 1 to 7 are ready. The others are coming soon."></p>
+      <p class="small muted" data-it="Sono pronte le lezioni da 1 a 7 e la 12 (cripto e assicurazioni). Le altre arriveranno presto." data-en="Lessons 1 to 7 and 12 (crypto and insurance) are ready. The others are coming soon."></p>
       <div class="path" id="lessons"></div>
     </section>
     <p class="small muted center"><a href="leaderboard.html">🏆 <span data-it="Classifica" data-en="Leaderboard"></span></a> · <a href="teacher.html">🧑‍🏫 <span data-it="Area docente" data-en="Teacher area"></span></a></p>
@@ -141,8 +141,8 @@
       document.getElementById('st-coins').textContent = Store.coins;
       document.getElementById('st-streak').textContent = Store.streak;
       document.getElementById('st-passed').textContent = passedN;
-      document.getElementById('dip-count').textContent = `${passedN}/12`;
-      document.getElementById('dip-fill').style.width = `${(passedN / 12) * 100}%`;
+      document.getElementById('dip-count').textContent = `${passedN}/${COURSE.length}`;
+      document.getElementById('dip-fill').style.width = `${(passedN / COURSE.length) * 100}%`;
       const name = Store.profile.name;
       document.getElementById('hello').textContent = name
         ? tr({ it: `Ciao ${name}! 👋`, en: `Hi ${name}! 👋` })
