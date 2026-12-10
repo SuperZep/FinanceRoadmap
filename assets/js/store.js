@@ -15,6 +15,7 @@
   const empty = () => ({
     profile: { name: '', classCode: '' },
     coins: 0,
+    streak: { days: 0, last: '' },   // giorni consecutivi di studio
     lessons: {},     // { "7": { passed, bestPercent, attempts, passedAt } }
     deck: {},        // { qid: { lessonId, concept, streak, addedAt } }
     history: [],     // eventi quiz_completed
@@ -41,6 +42,19 @@
     setProfile(p) { Object.assign(data.profile, p); save(); },
     get coins() { return data.coins; },
     addCoins(n) { data.coins += n; save(); },
+
+    inDeck(qid) { return !!data.deck[qid]; },
+    get streak() { return data.streak.days; },
+    /* Serie di giorni consecutivi: si aggiorna quando apri una lezione. */
+    touchStreak() {
+      const day = d => d.toISOString().slice(0, 10);
+      const today = day(new Date());
+      if (data.streak.last === today) return;
+      const yesterday = day(new Date(Date.now() - 864e5));
+      data.streak.days = data.streak.last === yesterday ? data.streak.days + 1 : 1;
+      data.streak.last = today;
+      save();
+    },
 
     lesson(id) { return lesson(String(id)); },
     isPassed(id) { return !!(data.lessons[id] && data.lessons[id].passed); },

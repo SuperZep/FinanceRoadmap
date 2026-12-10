@@ -1,10 +1,10 @@
-/* Mappa del corso: 12 lezioni. Solo la 7 esiste nel prototipo. */
+/* Mappa del corso: 12 lezioni. Esistono le lezioni 1, 2, 3 e 7 (prototipo). */
 (function () {
   const L = (it, en) => ({ it, en });
   window.COURSE = [
-    { id: 1, icon: '🤔', title: L('Il denaro e le tue scelte', 'Money and your choices') },
-    { id: 2, icon: '📊', title: L('Il budget: dai un lavoro a ogni euro', 'Budgeting: give every euro a job') },
-    { id: 3, icon: '🎯', title: L('Risparmiare con un obiettivo', 'Saving with a goal') },
+    { id: 1, icon: '🧠', href: 'lesson-1.html', title: L('Il denaro e le tue scelte', 'Money and your choices') },
+    { id: 2, icon: '📊', href: 'lesson-2.html', title: L('Il budget: dai un lavoro a ogni euro', 'Budgeting: give every euro a job') },
+    { id: 3, icon: '🎯', href: 'lesson-3.html', title: L('Risparmiare con un obiettivo', 'Saving with a goal') },
     { id: 4, icon: '💳', title: L('Conto, carte e pagamenti digitali', 'Bank accounts, cards and digital payments') },
     { id: 5, icon: '🧾', title: L('Lavoro, stipendio e tasse', 'Work, salary and taxes') },
     { id: 6, icon: '⚖️', title: L('Debiti e credito: amici o nemici?', 'Debt and credit: friend or foe?') },

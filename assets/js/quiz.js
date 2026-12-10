@@ -27,11 +27,12 @@
         <div class="q-bar"><div style="width:${(state.i / questions.length) * 100}%"></div></div>
         <h3 class="q-text">${tr(q.q)}</h3>
         <div class="options">
-          ${order.map(k => {
+          ${order.map((k, pos) => {
             let cls = 'option';
             if (done && k === q.answer) cls += ' right';
             else if (done && k === state.picked) cls += ' wrong';
-            return `<button class="${cls}" data-k="${k}" ${done ? 'disabled' : ''}>${tr(q.options[k])}</button>`;
+            const mark = done && k === q.answer ? '✓' : done && k === state.picked ? '✗' : 'ABCD'[pos];
+            return `<button class="${cls}" data-k="${k}" ${done ? 'disabled' : ''}><span class="opt-l">${mark}</span><span>${tr(q.options[k])}</span></button>`;
           }).join('')}
         </div>
         ${done ? `
@@ -47,6 +48,7 @@
         const ok = state.picked === q.answer;
         state.answers.push({ qid: q.id, concept: q.concept, correct: ok });
         if (opts.onAnswer) opts.onAnswer(q, ok);
+        if (ok) { Store.addCoins(1); window.updateCoins && updateCoins(); }
         render();
         el.querySelector('.next').focus();
       }));

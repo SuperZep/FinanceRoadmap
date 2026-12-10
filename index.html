@@ -11,13 +11,25 @@
 <body>
   <main>
     <section class="card hero">
-      <h1 data-it="Diventa un Investitore Junior" data-en="Become a Junior Investor"></h1>
-      <p data-it="12 lezioni brevi su soldi, risparmio e investimenti. Ogni lezione ha un gioco e un quiz: superalo con l'80% per sbloccare la successiva. Alla fine, il diploma!"
-         data-en="12 short lessons about money, saving and investing. Each lesson has a game and a quiz: pass it with 80% to unlock the next one. At the end, your diploma!"></p>
+      <span class="mascot" aria-hidden="true">🐷</span>
+      <span class="sparkle" style="right:96px;top:12px">✨</span>
+      <span class="sparkle" style="right:18px;top:96px;animation-delay:1s">💰</span>
+      <h1 id="hello"></h1>
+      <p data-it="12 lezioni brevi su soldi, risparmio e investimenti. Ogni lezione ha un gioco e un quiz: superalo con l'80% per sbloccare la successiva."
+         data-en="12 short lessons about money, saving and investing. Each lesson has a game and a quiz: pass it with 80% to unlock the next one."></p>
+      <div class="stats">
+        <div class="stat"><b id="st-coins">0</b><span data-it="monete" data-en="coins"></span></div>
+        <div class="stat"><b id="st-streak">0</b><span data-it="giorni di fila" data-en="day streak"></span></div>
+        <div class="stat"><b id="st-passed">0</b><span data-it="lezioni superate" data-en="lessons passed"></span></div>
+      </div>
+      <div class="diploma-bar">
+        <div class="lbl"><span>🎓 <span data-it="Verso il diploma" data-en="Towards your diploma"></span></span><span id="dip-count">0/12</span></div>
+        <div class="track"><div id="dip-fill" style="width:0"></div></div>
+      </div>
     </section>
 
     <section class="card" id="profile">
-      <h2 data-it="Chi sei?" data-en="Who are you?"></h2>
+      <h2 data-it="Chi sei? 👋" data-en="Who are you? 👋"></h2>
       <label class="field"><span data-it="Il tuo nome" data-en="Your name"></span><input id="name" autocomplete="given-name" maxlength="40"></label>
       <label class="field"><span data-it="Codice classe (te lo dà il docente, facoltativo)" data-en="Class code (from your teacher, optional)"></span><input id="classCode" maxlength="20" autocapitalize="characters"></label>
       <p class="small muted" data-it="Per ora tutto resta salvato solo su questo dispositivo." data-en="For now everything is saved on this device only."></p>
@@ -30,11 +42,11 @@
       <button class="btn primary block" id="review-start" data-it="Ripassa ora" data-en="Review now"></button>
     </section>
 
-    <section>
-      <h2 data-it="Le lezioni" data-en="Lessons"></h2>
-      <p class="note" data-it="Prototipo: per provarla, la lezione 7 è già aperta. Le altre lezioni arriveranno nei prossimi passi."
-         data-en="Prototype: lesson 7 is already open so you can try it. The other lessons will come in the next steps."></p>
-      <ul class="lessons" id="lessons"></ul>
+    <section class="card">
+      <h2 data-it="Il tuo percorso 🗺️" data-en="Your path 🗺️"></h2>
+      <p class="small muted" data-it="Prototipo: sono pronte le lezioni 1, 2, 3 e 7 (la 7 è aperta per provarla). Le altre arriveranno nei prossimi passi."
+         data-en="Prototype: lessons 1, 2, 3 and 7 are ready (7 is open so you can try it). The others will come in the next steps."></p>
+      <div class="path" id="lessons"></div>
     </section>
   </main>
 
@@ -44,29 +56,42 @@
   <script src="assets/js/course.js"></script>
   <script src="assets/js/questions.js"></script>
   <script src="assets/js/quiz.js"></script>
+  <script src="assets/js/confetti.js"></script>
   <script>
   (function () {
     const { tr } = I18N;
     const name = document.getElementById('name');
     const code = document.getElementById('classCode');
     name.value = Store.profile.name; code.value = Store.profile.classCode;
-    name.addEventListener('input', () => Store.setProfile({ name: name.value.trim() }));
+    name.addEventListener('input', () => { Store.setProfile({ name: name.value.trim() }); renderLessons(); });
     code.addEventListener('input', () => Store.setProfile({ classCode: code.value.trim().toUpperCase() }));
 
     function renderLessons() {
+      const firstOpen = COURSE.find(l => l.href && Store.isUnlocked(l.id) && !Store.isPassed(l.id));
       document.getElementById('lessons').innerHTML = COURSE.map(l => {
         const passed = Store.isPassed(l.id);
         const unlocked = Store.isUnlocked(l.id);
         const exists = !!l.href;
-        let status, cls = 'lesson-item';
-        if (passed) { status = tr({ it: '✅ Superata', en: '✅ Passed' }) + ` · ${Store.lesson(l.id).bestPercent}%`; cls += ' passed'; }
-        else if (unlocked && exists) { status = tr({ it: '▶️ Inizia', en: '▶️ Start' }); cls += ' open'; }
-        else if (unlocked) { status = tr({ it: '🔓 Sbloccata · in arrivo', en: '🔓 Unlocked · coming soon' }); }
-        else { status = tr({ it: '🔒 Supera la lezione ' + (l.id - 1), en: '🔒 Pass lesson ' + (l.id - 1) }); cls += ' locked'; }
-        const inner = `<span class="num">${l.icon}</span>
-          <span class="t">${l.id}. ${tr(l.title)}<span class="s">${status}</span></span>`;
-        return `<li>${exists && unlocked ? `<a class="${cls}" href="${l.href}">${inner}</a>` : `<div class="${cls}">${inner}</div>`}</li>`;
+        let status, cls = 'node-wrap', badge = '';
+        if (passed) { status = `⭐ ${Store.lesson(l.id).bestPercent}%`; cls += ' passed'; badge = '<span class="check">✅</span>'; }
+        else if (unlocked && exists) { status = tr({ it: 'Inizia!', en: 'Start!' }); cls += ' open'; }
+        else if (unlocked) { status = tr({ it: 'In arrivo', en: 'Coming soon' }); cls += ' soon'; }
+        else { status = tr({ it: 'Supera la ' + (l.id - 1), en: 'Pass lesson ' + (l.id - 1) }); cls += ' locked'; badge = '<span class="lock">🔒</span>'; }
+        const tag = l === firstOpen ? `<span class="start-tag">${tr({ it: 'Tocca a te', en: 'Your turn' })}</span>` : '';
+        const inner = `${tag}<span class="node">${l.icon}${badge}</span>
+          <span class="node-label">${l.id}. ${tr(l.title)}<span class="s">${status}</span></span>`;
+        return exists && unlocked ? `<a class="${cls}" href="${l.href}">${inner}</a>` : `<div class="${cls}">${inner}</div>`;
       }).join('');
+      const passedN = COURSE.filter(l => Store.isPassed(l.id)).length;
+      document.getElementById('st-coins').textContent = Store.coins;
+      document.getElementById('st-streak').textContent = Store.streak;
+      document.getElementById('st-passed').textContent = passedN;
+      document.getElementById('dip-count').textContent = `${passedN}/12`;
+      document.getElementById('dip-fill').style.width = `${(passedN / 12) * 100}%`;
+      const name = Store.profile.name;
+      document.getElementById('hello').textContent = name
+        ? tr({ it: `Ciao ${name}! 👋`, en: `Hi ${name}! 👋` })
+        : tr({ it: 'Diventa un Investitore Junior', en: 'Become a Junior Investor' });
     }
 
     // Ripasso libero del mazzo (domande sbagliate, finché giuste 2 volte di fila)

@@ -6,9 +6,6 @@
 (function () {
   const { tr, money, num } = I18N;
   const L = (it, en) => ({ it, en });
-  const LESSON_ID = 7;
-  const QUIZ_SIZE = 10;
-  const el = document.getElementById('lesson');
 
   const CONCEPTS = {
     'compound-interest': L('interesse composto', 'compound interest'),
@@ -19,45 +16,15 @@
     'risk-return': L('rischio e rendimento', 'risk and return'),
   };
 
-  const STEPS = [
-    { key: 'hook', label: L('Il gancio', 'The hook') },
-    { key: 'explain', label: L('Come funziona', 'How it works') },
-    { key: 'twins', label: L('Gioco: gara tra gemelli', 'Game: the twins race') },
-    { key: 'rule72', label: L('La regola del 72', 'The rule of 72') },
-    { key: 'inflation', label: L('Il nemico: l\'inflazione', 'The enemy: inflation') },
-    { key: 'review', label: L('Ripasso', 'Review') },
-    { key: 'quiz', label: L('Quiz finale', 'Final quiz') },
-  ];
-
   const S = {
-    step: 0,
     hookPick: null,
     years: 10,
     twins: { pick: null, revealed: false, monthly: 50, rate: 7, annaYears: 10, marcoStart: 28 },
     r72: 6,
     cartPick: null,
     infl: { rate: 3, years: 10 },
-    review: null,     // { questions, runner, done, results }
-    quiz: null,       // { questions, runner, startedAt, result }
   };
-
-  /* ---------------- helpers ---------------- */
-  const btn = (txt, cls, attrs) => `<button class="btn ${cls || ''}" ${attrs || ''}>${tr(txt)}</button>`;
-  function slider(id, label, value, min, max, step, out) {
-    return `<div class="slider"><label for="${id}"><span>${tr(label)}</span><output id="${id}-out">${out}</output></label>
-      <input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${value}"></div>`;
-  }
-  function nav(nextEnabled, nextLabel) {
-    return `<div class="nav">
-      ${S.step > 0 ? btn(L('← Indietro', '← Back'), '', 'data-go="back"') : ''}
-      ${btn(nextLabel || L('Avanti →', 'Next →'), 'primary', `data-go="next" ${nextEnabled ? '' : 'disabled'}`)}
-    </div>`;
-  }
-  function go(delta) {
-    S.step = Math.max(0, Math.min(STEPS.length - 1, S.step + delta));
-    render();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+  const { btn, slider, nav } = LessonKit;
 
   /* ---------------- 1. hook ---------------- */
   function hook() {
@@ -256,187 +223,39 @@
       ` : ''}
       ${nav(!!S.cartPick)}`;
   }
-  /* ---------------- 6. review (spaced repetition) ---------------- */
-  function buildReview() {
-    // 1) domande sbagliate in passato, di altre lezioni; 2) riempi con lezioni 3 e 6
-    const due = Store.deckItems(i => i.lessonId !== LESSON_ID).map(i => Questions.get(i.qid)).filter(Boolean);
-    const seeds = Questions.shuffle(Questions.forLesson(3)).slice(0, 2).concat(Questions.shuffle(Questions.forLesson(6)).slice(0, 2));
-    const picked = due.slice(0, 3);
-    for (const q of Questions.shuffle(seeds)) { if (picked.length >= 3) break; if (!picked.includes(q)) picked.push(q); }
-    return picked;
-  }
-  function review() {
-    if (!S.review) S.review = { questions: buildReview(), done: false, results: [] };
-    const R = S.review;
-    return `
-      <h2>${tr(L('Ripasso veloce 🔁', 'Quick review 🔁'))}</h2>
-      <p>${tr(L('3 domande dalle lezioni precedenti. Quelle che sbagli tornano nei prossimi ripassi finché non le azzecchi 2 volte di fila.', '3 questions from earlier lessons. The ones you miss come back in later reviews until you get them right twice in a row.'))}</p>
-      <div id="runner"></div>
-      ${R.done ? `<div class="callout fade-in">${tr(L(`Ripasso fatto: ${R.results.filter(Boolean).length} su ${R.results.length}. Ora il quiz finale!`, `Review done: ${R.results.filter(Boolean).length} of ${R.results.length}. Now the final quiz!`))}</div>` : ''}
-      ${nav(R.done, L('Al quiz finale →', 'To the final quiz →'))}`;
-  }
-  function reviewSetup() {
-    const R = S.review;
-    const box = document.getElementById('runner');
-    if (R.done) { if (box) box.remove(); return; }
-    if (R.runner) { if (box !== R.box) box.replaceWith(R.box); return; }
-    R.box = box;
-    R.runner = QuizRunner(box, R.questions, {
-      label: q => L(`Lezione ${q.lesson}`, `Lesson ${q.lesson}`),
-      onAnswer(q, ok) {
-        R.results.push(ok);
-        if (Store.deckItems(i => i.qid === q.id).length) Store.reviewAnswer(q.id, ok);
-        else if (!ok) Store.addToDeck(q, q.lesson);
-      },
-      onDone() { R.done = true; render(); },
-    });
-  }
-
-  /* ---------------- 7. final quiz ---------------- */
-  function buildQuiz() {
-    const bank = Questions.forLesson(LESSON_ID);
-    const missed = Store.deckItems(i => i.lessonId === LESSON_ID).map(i => Questions.get(i.qid)).filter(Boolean);
-    const rest = Questions.shuffle(bank.filter(q => !missed.includes(q)));
-    return Questions.shuffle(missed.slice(0, 4).concat(rest).slice(0, QUIZ_SIZE));
-  }
-  function quiz() {
-    if (!S.quiz) S.quiz = { questions: buildQuiz(), startedAt: Date.now(), result: null };
-    const Q = S.quiz;
-    if (!Q.result) {
-      return `
-        <h2>${tr(L('Quiz finale 🏁', 'Final quiz 🏁'))}</h2>
-        <p>${tr(L(`${QUIZ_SIZE} domande. Ti serve almeno l'80% (8 su 10) per superare la lezione e sbloccare la lezione 8.`, `${QUIZ_SIZE} questions. You need at least 80% (8 out of 10) to pass the lesson and unlock lesson 8.`))}</p>
-        <div id="runner"></div>`;
-    }
-    const r = Q.result;
-    const color = r.passed ? 'var(--ok)' : 'var(--ko)';
-    const wrong = r.wrongConcepts.map(c => tr(CONCEPTS[c] || c));
-    return `
-      <div class="center fade-in">
-        <div class="result-circle" style="background:${color}">${r.percent}%</div>
-        <h2>${r.passed ? tr(L('Lezione superata! 🎉', 'Lesson passed! 🎉')) : tr(L('Quasi! Riprova 💪', 'Almost! Try again 💪'))}</h2>
-        <p>${tr(L(`Hai risposto giusto a ${r.score} domande su ${r.total}.`, `You got ${r.score} out of ${r.total} right.`))}</p>
-        ${r.passed ? `
-          <p><span class="badge">❄️ ${tr(L('Badge: Mago della palla di neve', 'Badge: Snowball wizard'))}</span></p>
-          <p>🪙 +${r.coinsEarned} ${tr(L('monete', 'coins'))}</p>
-          <p>🔓 ${tr(L('Lezione 8 sbloccata: "Investire: azioni, obbligazioni, fondi".', 'Lesson 8 unlocked: "Investing: stocks, bonds and funds".'))}</p>
-        ` : `
-          <p>${tr(L('Ti serve almeno l\'80%. Le nuove domande saranno diverse e mescolate.', 'You need at least 80%. The new questions will be different and shuffled.'))}</p>
-          <p>🪙 +${r.coinsEarned} ${tr(L('monete per l\'impegno', 'coins for the effort'))}</p>
-        `}
-        ${wrong.length ? `<div class="callout" style="text-align:left"><strong>${tr(L('Da ripassare:', 'To review:'))}</strong> ${wrong.join(', ')}.
-          <span class="small muted">${tr(L('Queste domande sono nel tuo mazzo di ripasso e torneranno nelle prossime lezioni.', 'These questions are in your review deck and will come back in the next lessons.'))}</span></div>` : ''}
-      </div>
-      <div class="row" style="margin-top:12px">
-        ${r.passed ? '' : btn(L('Rivedi la lezione', 'Review the lesson'), '', 'data-restart')}
-        ${btn(r.passed ? L('Riprova per un punteggio migliore', 'Retry for a better score') : L('Riprova il quiz', 'Retry the quiz'), r.passed ? '' : 'primary', 'data-retry')}
-      </div>
-      <a class="btn ${r.passed ? 'primary' : ''} block" style="margin-top:10px" href="index.html">${tr(L('Torna alla mappa del corso', 'Back to the course map'))}</a>`;
-  }
-  function quizSetup() {
-    const Q = S.quiz;
-    const box = document.getElementById('runner');
-    if (box) {
-      if (Q.runner) { if (box !== Q.box) box.replaceWith(Q.box); }
-      else {
-        Q.box = box;
-        Q.runner = QuizRunner(box, Q.questions, {
-          onAnswer(q, ok) {
-            if (ok) { if (Store.deckItems(i => i.qid === q.id).length) Store.reviewAnswer(q.id, true); }
-            else Store.addToDeck(q, LESSON_ID);
-          },
-          onDone(answers) {
-            const res = Store.recordQuizResult({
-              lessonId: LESSON_ID, answers, lang: I18N.lang,
-              durationSec: Math.round((Date.now() - Q.startedAt) / 1000),
-            });
-            res.coinsEarned = res.score * 5 + (res.firstPass ? 50 : 0);
-            Store.addCoins(res.coinsEarned);
-            updateCoins();
-            Q.result = res;
-            render();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          },
-        });
-      }
-    }
-  }
-
-  /* ---------------- render ---------------- */
-  const VIEWS = { hook, explain, twins, rule72, inflation, review, quiz };
-  const SETUP = { review: reviewSetup, quiz: quizSetup };
-
-  // Click e slider gestiti una sola volta sul contenitore (event delegation).
-  const CLICKS = {
-    go: b => go(b.dataset.go === 'next' ? 1 : -1),
-    hook: b => { S.hookPick = b.dataset.hook; render(true); },
-    twin: b => { S.twins.pick = b.dataset.twin; render(true); },
-    reveal: () => { S.twins.revealed = true; S._animate = true; render(true); },
-    cart: b => { S.cartPick = b.dataset.cart; render(true); },
-    retry: () => { S.quiz = null; render(); window.scrollTo({ top: 0 }); },
-    restart: () => { S.quiz = null; S.review = null; S.step = 1; render(); window.scrollTo({ top: 0 }); },
-  };
-  const INPUTS = {
-    years: v => { S.years = v; },
-    'tw-monthly': v => { S.twins.monthly = v; },
-    'tw-rate': v => { S.twins.rate = v; },
-    'tw-anna': v => { S.twins.annaYears = v; },
-    'tw-marco': v => { S.twins.marcoStart = v; },
-    r72: v => { S.r72 = v; },
-    'inf-rate': v => { S.infl.rate = v; },
-    'inf-years': v => { S.infl.years = v; },
-  };
-  el.addEventListener('click', e => {
-    const b = e.target.closest('button, a');
-    if (!b || b.disabled || !el.contains(b)) return;
-    const key = Object.keys(CLICKS).find(k => k in b.dataset);
-    if (key) CLICKS[key](b);
-  });
-  el.addEventListener('input', e => {
-    const fn = INPUTS[e.target.id];
-    if (fn) { fn(Number(e.target.value)); render(true); }
-  });
-
-  /* Aggiorna il DOM esistente invece di ricrearlo: così gli slider restano
-     "in mano" mentre li trascini (anche su telefono). Il box del quiz non si tocca. */
-  function morph(from, to) {
-    if (from.nodeType !== to.nodeType || from.nodeName !== to.nodeName) { from.replaceWith(to); return; }
-    if (from.nodeType === 3) { if (from.nodeValue !== to.nodeValue) from.nodeValue = to.nodeValue; return; }
-    if (from.nodeType !== 1) return;
-    for (const a of [...from.attributes]) if (!to.hasAttribute(a.name)) from.removeAttribute(a.name);
-    for (const a of [...to.attributes]) if (from.getAttribute(a.name) !== a.value) from.setAttribute(a.name, a.value);
-    if (from.nodeName === 'BUTTON') from.disabled = to.disabled;
-    if (from.id === 'runner') return;
-    const f = [...from.childNodes], t = [...to.childNodes];
-    t.forEach((n, i) => { if (f[i]) morph(f[i], n); else from.appendChild(n); });
-    f.slice(t.length).forEach(n => n.remove());
-  }
-
-  function html() {
-    const step = STEPS[S.step];
-    return `
-      <div class="steps">${STEPS.map((_, i) => `<span class="${i < S.step ? 'done' : i === S.step ? 'now' : ''}"></span>`).join('')}</div>
-      <section class="card">
-        <div class="step-label">${S.step + 1}/${STEPS.length} · ${tr(step.label)}</div>
-        ${VIEWS[step.key]()}
-      </section>`;
-  }
-
-  // soft = aggiorna sul posto (slider, scelte, cambio lingua); altrimenti nuova schermata
-  function render(soft) {
-    const key = STEPS[S.step].key;
-    if (soft && el.firstElementChild) {
-      const tmp = document.createElement('div');
-      tmp.innerHTML = html();
-      const f = [...el.childNodes], t = [...tmp.childNodes];
-      t.forEach((n, i) => { if (f[i]) morph(f[i], n); else el.appendChild(n); });
-      f.slice(t.length).forEach(n => n.remove());
-    } else {
-      el.innerHTML = html();
-      el.querySelector('section').classList.add('fade-in');
-    }
-    if (SETUP[key]) SETUP[key]();
-    if (S._animate) {
+  LessonKit.start({
+    id: 7,
+    state: S,
+    concepts: CONCEPTS,
+    reviewFrom: [3, 6],
+    quizSize: 10,
+    badge: { icon: '❄️', name: L('Mago della palla di neve', 'Snowball wizard') },
+    next: L('Investire: azioni, obbligazioni, fondi', 'Investing: stocks, bonds and funds'),
+    steps: [
+      { key: 'hook', label: L('Il gancio', 'The hook'), view: hook },
+      { key: 'explain', label: L('Come funziona', 'How it works'), view: explain },
+      { key: 'twins', label: L('Gioco: gara tra gemelli', 'Game: the twins race'), view: twins },
+      { key: 'rule72', label: L('La regola del 72', 'The rule of 72'), view: rule72 },
+      { key: 'inflation', label: L('Il nemico: l\'inflazione', 'The enemy: inflation'), view: inflation },
+    ],
+    clicks: {
+      hook: b => { S.hookPick = b.dataset.hook; LessonKit.render(true); },
+      twin: b => { S.twins.pick = b.dataset.twin; LessonKit.render(true); },
+      reveal: () => { S.twins.revealed = true; S._animate = true; LessonKit.render(true); },
+      cart: b => { S.cartPick = b.dataset.cart; LessonKit.render(true); },
+    },
+    inputs: {
+      years: v => { S.years = v; },
+      'tw-monthly': v => { S.twins.monthly = v; },
+      'tw-rate': v => { S.twins.rate = v; },
+      'tw-anna': v => { S.twins.annaYears = v; },
+      'tw-marco': v => { S.twins.marcoStart = v; },
+      r72: v => { S.r72 = v; },
+      'inf-rate': v => { S.infl.rate = v; },
+      'inf-years': v => { S.infl.years = v; },
+    },
+    after(S, el) {
+      if (!S._animate) return;
       S._animate = false;
       el.querySelectorAll('.line.anim').forEach(p => {
         const len = p.getTotalLength();
@@ -445,14 +264,8 @@
         p.style.transition = 'stroke-dashoffset 2.2s ease-in-out';
         p.style.strokeDashoffset = 0;
       });
-    }
-  }
-
-  I18N.onChange(() => {
-    render(true);
-    const R = S.review, Q = S.quiz;
-    if (R && R.runner && !R.done) R.runner.render();
-    if (Q && Q.runner && !Q.result) Q.runner.render();
+      const won = el.querySelector('.twin.win');
+      if (won && won.classList.contains(S.twins.pick) && window.confetti) setTimeout(() => confetti(), 1800);
+    },
   });
-  render();
 })();
