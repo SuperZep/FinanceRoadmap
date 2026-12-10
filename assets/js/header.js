@@ -5,6 +5,7 @@
   bar.innerHTML = `
     <a class="logo" href="index.html"><span class="pig">🐷</span> <span class="name" data-it="Investitore Junior" data-en="Junior Investor"></span></a>
     <span class="spacer"></span>
+    <a class="chip-stat trophy" href="leaderboard.html" title="Classifica / Leaderboard">🏆</a>
     <span class="chip-stat streak" title="Giorni di fila / Day streak">🔥 <span id="streak-count">${Store.streak}</span></span>
     <span class="chip-stat coins" title="Monete / Coins">🪙 <span id="coin-count">${Store.coins}</span></span>
     <div class="lang-switch" role="group" aria-label="Lingua / Language">

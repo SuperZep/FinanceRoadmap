@@ -30,9 +30,18 @@
 
     <section class="card" id="profile">
       <h2 data-it="Chi sei? 👋" data-en="Who are you? 👋"></h2>
-      <label class="field"><span data-it="Il tuo nome" data-en="Your name"></span><input id="name" autocomplete="given-name" maxlength="40"></label>
-      <label class="field"><span data-it="Codice classe (te lo dà il docente, facoltativo)" data-en="Class code (from your teacher, optional)"></span><input id="classCode" maxlength="20" autocapitalize="characters"></label>
-      <p class="small muted" data-it="Per ora tutto resta salvato solo su questo dispositivo." data-en="For now everything is saved on this device only."></p>
+      <label class="field"><span data-it="Il tuo nome (lo vede solo il docente)" data-en="Your name (only your teacher sees it)"></span><input id="name" autocomplete="name" maxlength="40"></label>
+      <div class="class-join">
+        <h3>🏆 <span data-it="Entra nella classifica della tua classe" data-en="Join your class leaderboard"></span></h3>
+        <label class="field"><span data-it="Codice classe (te lo dà il docente)" data-en="Class code (from your teacher)"></span><input id="classCode" maxlength="20" autocapitalize="characters"></label>
+        <label class="field"><span data-it="Nickname in classifica (niente nome vero!)" data-en="Leaderboard nickname (no real name!)"></span>
+          <span class="nick-row"><button type="button" class="avatar-btn" id="avatar" title="Avatar">🐷</button><input id="nickname" maxlength="24"><button type="button" class="btn dice" id="dice" title="Nickname a caso / Random nickname">🎲</button></span></label>
+        <div class="avatar-pick" id="avatar-pick" hidden></div>
+        <button class="btn primary block" id="join" data-it="Entra in classe" data-en="Join class"></button>
+        <p class="small" id="join-status" role="status"></p>
+      </div>
+      <p class="small muted" id="privacy-note" data-it="I compagni vedono solo nickname, avatar e punti. Il tuo nome e i dettagli dei quiz li vede solo il docente."
+         data-en="Classmates only see your nickname, avatar and points. Only your teacher sees your name and quiz details."></p>
     </section>
 
     <section class="card" id="review-card" hidden>
@@ -48,12 +57,16 @@
          data-en="Prototype: lessons 1, 2, 3 and 7 are ready (7 is open so you can try it). The others will come in the next steps."></p>
       <div class="path" id="lessons"></div>
     </section>
+    <p class="small muted center"><a href="leaderboard.html">🏆 <span data-it="Classifica" data-en="Leaderboard"></span></a> · <a href="teacher.html">🧑‍🏫 <span data-it="Area docente" data-en="Teacher area"></span></a></p>
   </main>
 
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/store.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/sync.js"></script>
   <script src="assets/js/header.js"></script>
   <script src="assets/js/course.js"></script>
+  <script src="assets/js/nicknames.js"></script>
   <script src="assets/js/questions.js"></script>
   <script src="assets/js/quiz.js"></script>
   <script src="assets/js/confetti.js"></script>
@@ -62,9 +75,52 @@
     const { tr } = I18N;
     const name = document.getElementById('name');
     const code = document.getElementById('classCode');
+    const nick = document.getElementById('nickname');
+    const avatarBtn = document.getElementById('avatar');
+    const pick = document.getElementById('avatar-pick');
+    const status = document.getElementById('join-status');
+    const joined = Sync.joined;
     name.value = Store.profile.name; code.value = Store.profile.classCode;
+    nick.value = (joined && joined.nickname) || Store.profile.nickname || '';
+    avatarBtn.textContent = (joined && joined.avatar) || Store.profile.avatar || '🐷';
+    if (!nick.value) { const r = randomNickname(); nick.value = r.nickname; avatarBtn.textContent = r.avatar; }
     name.addEventListener('input', () => { Store.setProfile({ name: name.value.trim() }); renderLessons(); });
     code.addEventListener('input', () => Store.setProfile({ classCode: code.value.trim().toUpperCase() }));
+    document.getElementById('dice').addEventListener('click', () => {
+      const r = randomNickname(); nick.value = r.nickname; avatarBtn.textContent = r.avatar;
+    });
+    pick.innerHTML = AVATARS.map(a => `<button type="button">${a}</button>`).join('');
+    avatarBtn.addEventListener('click', () => { pick.hidden = !pick.hidden; });
+    pick.addEventListener('click', e => {
+      if (e.target.tagName === 'BUTTON') { avatarBtn.textContent = e.target.textContent; pick.hidden = true; }
+    });
+
+    const ERR = {
+      class_not_found: { it: 'Codice classe non trovato. Controlla con il docente.', en: 'Class code not found. Check with your teacher.' },
+      nickname_taken: { it: 'Questo nickname è già preso in classe: prova con 🎲', en: 'That nickname is taken in your class: try 🎲' },
+      bad_nickname: { it: 'Il nickname deve avere da 3 a 24 caratteri.', en: 'Nickname must be 3 to 24 characters.' },
+      bad_name: { it: 'Scrivi il tuo nome (lo vede solo il docente).', en: 'Write your name (only your teacher sees it).' },
+      offline: { it: 'Server non raggiungibile, riprova più tardi.', en: 'Server unreachable, try again later.' },
+    };
+    function showJoined() {
+      const j = Sync.joined;
+      status.innerHTML = j
+        ? `✅ ${tr({ it: 'Sei nella classe', en: 'You are in class' })} <b>${j.code}</b> ${tr({ it: 'come', en: 'as' })} <b>${j.avatar} ${j.nickname.replace(/</g, '&lt;')}</b> · <a href="leaderboard.html">${tr({ it: 'Vedi la classifica →', en: 'See the leaderboard →' })}</a>`
+        : '';
+      document.getElementById('join').textContent = j ? tr({ it: 'Aggiorna', en: 'Update' }) : tr({ it: 'Entra in classe', en: 'Join class' });
+    }
+    document.getElementById('join').addEventListener('click', async () => {
+      const btn = document.getElementById('join');
+      Store.setProfile({ nickname: nick.value.trim(), avatar: avatarBtn.textContent });
+      btn.disabled = true; status.textContent = '⏳';
+      try {
+        const r = await Sync.join({ classCode: code.value, fullName: name.value.trim(), nickname: nick.value.trim(), avatar: avatarBtn.textContent });
+        if (!r.ok) status.textContent = '⚠️ ' + tr(ERR[r.error] || { it: 'Qualcosa non va, riprova.', en: 'Something went wrong, try again.' });
+        else { showJoined(); confetti(80); }
+      } catch (e) { status.textContent = '⚠️ ' + tr(ERR.offline); }
+      btn.disabled = false;
+    });
+    showJoined();
 
     function renderLessons() {
       const firstOpen = COURSE.find(l => l.href && Store.isUnlocked(l.id) && !Store.isPassed(l.id));
@@ -123,7 +179,7 @@
 
     let reviewRunner = null;
     renderLessons(); renderReview();
-    I18N.onChange(() => { renderLessons(); renderReview(); if (reviewRunner) reviewRunner.render(); });
+    I18N.onChange(() => { renderLessons(); renderReview(); showJoined(); if (reviewRunner) reviewRunner.render(); });
   })();
   </script>
 </body>
