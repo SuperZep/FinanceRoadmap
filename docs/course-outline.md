@@ -1,6 +1,6 @@
 # Investitore Junior / Junior Investor: outline del corso
 
-> Bozza 1 (10 dicembre 2026). Da rivedere con Giuseppe prima di costruire il sito.
+> Bozza 2 (10 dicembre 2026): aggiunte le lezioni 10 e 11 su richiesta di Giuseppe. Da rivedere con Giuseppe prima di costruire il sito.
 
 ## Principi del corso
 
@@ -14,7 +14,7 @@
   5. **Quiz finale** (3-5 min): 8-10 domande. Superato con l'**80%**. Si può ripetere, con domande mescolate e nuove varianti.
 - **Ripetizione fino ad assimilazione:** ogni concetto chiave ha un "mazzo" di domande. Le domande sbagliate tornano nei ripassi delle lezioni successive finché lo studente non risponde giusto 2 volte di fila.
 - **Divertimento:** punti (monete virtuali), un salvadanaio-avatar che cresce, badge per ogni lezione, serie di giorni consecutivi.
-- **Diploma "Investitore Junior":** si sblocca superando tutti i quiz e l'esame finale (lezione 10) con almeno l'80%. PDF con nome, data e punteggio.
+- **Diploma "Investitore Junior":** si sblocca superando tutti i quiz e l'esame finale (lezione 12) con almeno l'80%. PDF con nome, data e punteggio.
 - **Per il docente:** ogni quiz salva punteggio, tentativi, tempo e risposte sbagliate, così Giuseppe vede chi è in difficoltà e su quali concetti.
 - **Nota di prudenza:** il corso è educativo. Non consiglia prodotti specifici e non fa nomi di banche, app o titoli da comprare.
 
@@ -31,7 +31,9 @@
 | 7 | L'interesse composto: la magia del tempo | Compound interest: the magic of time | interesse semplice vs composto, regola del 72, inflazione | 3, 6 |
 | 8 | Investire: azioni, obbligazioni, fondi | Investing: stocks, bonds and funds | azioni, obbligazioni, ETF, rischio e rendimento | 6, 7 |
 | 9 | Rischio, diversificazione e truffe | Risk, diversification and scams | diversificazione, orizzonte temporale, emozioni, truffe e "guadagni facili" | 7, 8 |
-| 10 | Il tuo piano da Investitore Junior | Your Junior Investor plan | piano personale, ripasso generale, esame finale | 1-9 |
+| 10 | Rischio, asset e tassi d'interesse | Risk, assets and interest rates | classi di asset, FED e BCE, aspettative sui tassi, come si muove il denaro | 7, 8, 9 |
+| 11 | Le scuole di pensiero sul portafoglio | Schools of thought in portfolio management | gestione passiva vs attiva, value vs growth, portafoglio 60/40, all-weather, ribilanciamento | 8, 9, 10 |
+| 12 | Il tuo piano da Investitore Junior | Your Junior Investor plan | piano personale, ripasso generale, esame finale | 1-11 |
 
 ## Le lezioni
 
@@ -221,7 +223,54 @@
 
 ---
 
-### Lezione 10. Il tuo piano da Investitore Junior / Your Junior Investor plan
+### Lezione 10. Rischio, asset e tassi d'interesse / Risk, assets and interest rates
+
+**Obiettivi:** alla fine lo studente sa
+- riconoscere le principali classi di asset (liquidità, obbligazioni, azioni, immobili, materie prime come l'oro) e il loro livello di rischio;
+- spiegare cosa fanno la FED (Stati Uniti) e la BCE (zona euro) e perché alzano o abbassano i tassi;
+- capire che i mercati si muovono soprattutto sulle **aspettative**: spesso il prezzo cambia quando si diffonde la notizia, prima che i tassi cambino davvero;
+- descrivere come il denaro si sposta tra asset quando i tassi salgono o scendono.
+
+**Concetti chiave:** classe di asset, banca centrale, tasso di riferimento, inflazione, aspettative, "il mercato sconta le notizie", tassi su = obbligazioni vecchie giù, tassi giù = più spinta su azioni e prestiti, cambio euro/dollaro.
+
+**Spiegazione semplice:** la banca centrale è come il "termostato" dell'economia. Se l'inflazione è troppo alta alza i tassi (raffredda: prestiti più cari, si spende meno, il risparmio rende di più). Se l'economia è debole li abbassa (riscalda: prestiti meno cari, si investe e si spende di più). Gli investitori cercano di indovinare la prossima mossa e spostano i soldi in anticipo.
+
+**Gioco: "Il termostato delle banche centrali"** Lo studente è un gestore con 1.000 € virtuali divisi tra conto, obbligazioni, azioni e oro. Arrivano "notizie flash" (finte, scritte per il corso): "L'inflazione sale al 5%", "La presidente della BCE fa capire che i tassi scenderanno", "La FED sorprende tutti e alza i tassi". Dopo ogni notizia lo studente sposta i soldi e poi vede come hanno reagito i vari asset, con una spiegazione del perché. Bonus: la differenza tra notizia attesa e sorpresa ("Era già nei prezzi!").
+
+**Esempi di domande del quiz:**
+1. Se la BCE alza i tassi, di solito i prestiti diventano... *(più cari.)*
+2. Perché i prezzi delle azioni possono salire prima che la FED tagli davvero i tassi? *(Perché il mercato si muove sulle aspettative.)*
+3. Quando i tassi salgono, il prezzo delle obbligazioni già emesse con cedola più bassa di solito... *(scende.)*
+4. Ordina dal meno al più rischioso: azioni, liquidità, obbligazioni di Stato. *(liquidità, obbligazioni di Stato, azioni)*
+
+**Ripassa (lezioni 7-9):** inflazione, obbligazioni e azioni, rischio e diversificazione.
+
+---
+
+### Lezione 11. Le scuole di pensiero sul portafoglio / Schools of thought in portfolio management
+
+**Obiettivi:**
+- capire che non esiste un solo modo "giusto" di investire, ma approcci diversi con pro e contro;
+- distinguere gestione **passiva** (comprare l'indice e aspettare) e **attiva** (scegliere titoli e momenti);
+- conoscere gli stili **value** (aziende "in saldo", l'idea resa famosa da Benjamin Graham e Warren Buffett) e **growth** (aziende che crescono in fretta);
+- conoscere i portafogli classici: **60/40** (azioni/obbligazioni), **all-weather** (pensato per ogni "stagione" dell'economia, idea di Ray Dalio), **portafoglio permanente** (quattro parti uguali);
+- capire cos'è il **ribilanciamento** e perché i costi contano.
+
+**Concetti chiave:** gestione passiva vs attiva, indice, costi di gestione, value vs growth, asset allocation, 60/40, all-weather, ribilanciamento, profilo di rischio.
+
+**Gioco: "Che investitore sei?"** Un test di personalità a domande (stile quiz social) che assegna allo studente uno stile: "La tartaruga paziente" (passivo), "Il cacciatore di saldi" (value), "Il talent scout" (growth), "Il meteorologo" (all-weather). Poi "La sfida degli stili": quattro portafogli virtuali partono con 10.000 € e attraversano 20 anni simulati con crisi e riprese (dati storici semplificati). Lo studente scommette sul vincitore e scopre che dipende dal periodo, dai costi e dalla pazienza.
+
+**Esempi di domande del quiz:**
+1. Un investitore passivo di solito... *(compra un ETF su un indice e lo tiene a lungo.)*
+2. Lo stile value cerca aziende... *(che sembrano costare meno di quanto valgono.)*
+3. Hai un portafoglio 60/40. Dopo un anno ottimo per le azioni sei a 70/30. Cosa significa ribilanciare? *(Vendere un po' di azioni e comprare obbligazioni per tornare a 60/40.)*
+4. Vero o falso: un fondo con costi più alti rende sempre di più. *(Falso.)*
+
+**Ripassa (lezioni 8-10):** ETF e indici, diversificazione, classi di asset e tassi.
+
+---
+
+### Lezione 12. Il tuo piano da Investitore Junior / Your Junior Investor plan
 
 **Obiettivi:**
 - mettere insieme budget, risparmio, debito e investimenti in un piano personale;
@@ -231,19 +280,19 @@
 
 **Gioco: "La vita in 10 anni"** Un percorso a bivi: dai 16 ai 26 anni lo studente prende decisioni (lavoretto estivo, primo stipendio, telefono a rate, fondo emergenze, primo investimento). Ogni scelta usa un concetto del corso; alla fine vede la sua situazione e una "pagella finanziaria". Poi compila il proprio piano (obiettivo, budget, quanto risparmiare) e può scaricarlo.
 
-**Esame finale:** 20 domande pescate da tutte le lezioni, con prevalenza dei concetti dove lo studente ha sbagliato di più. Superato con l'80%. Si può ripetere dopo un ripasso guidato.
+**Esame finale:** 20 domande pescate da tutte le lezioni (1-11), con prevalenza dei concetti dove lo studente ha sbagliato di più. Superato con l'80%. Si può ripetere dopo un ripasso guidato.
 
 **Diploma:** al superamento si genera il PDF "Diploma di Investitore Junior / Junior Investor Diploma" con nome, data e punteggio.
 
-**Ripassa:** lezioni 1-9.
+**Ripassa:** lezioni 1-11.
 
 ## Glossario (bozza)
 
-Ogni lezione aggiunge parole a un glossario bilingue sempre consultabile: bisogno / need, desiderio / want, costo-opportunità / opportunity cost, budget, entrate / income, uscite / expenses, fondo emergenze / emergency fund, conto corrente / current account, IBAN, commissione / fee, lordo / gross, netto / net, interesse / interest, TAN / nominal rate, TAEG / APR, interesse composto / compound interest, inflazione / inflation, azione / stock, obbligazione / bond, ETF, diversificazione / diversification, schema Ponzi / Ponzi scheme.
+Ogni lezione aggiunge parole a un glossario bilingue sempre consultabile: bisogno / need, desiderio / want, costo-opportunità / opportunity cost, budget, entrate / income, uscite / expenses, fondo emergenze / emergency fund, conto corrente / current account, IBAN, commissione / fee, lordo / gross, netto / net, interesse / interest, TAN / nominal rate, TAEG / APR, interesse composto / compound interest, inflazione / inflation, azione / stock, obbligazione / bond, ETF, diversificazione / diversification, schema Ponzi / Ponzi scheme, classe di asset / asset class, banca centrale / central bank, tasso di riferimento / policy rate, aspettative / expectations, gestione passiva / passive investing, gestione attiva / active investing, ribilanciamento / rebalancing.
 
 ## Domande aperte per Giuseppe
 
-1. Le 10 lezioni e l'ordine vanno bene? Vuoi aggiungere temi (per esempio cripto, assicurazioni, pensione, Erasmus e studio all'estero)?
+1. Le 12 lezioni e l'ordine vanno bene? Vuoi aggiungere temi (per esempio cripto, assicurazioni, pensione, Erasmus e studio all'estero)?
 2. Il quiz va superato all'80% per sbloccare la lezione successiva, oppure le lezioni restano sempre aperte?
 3. Gli esempi in euro e con regole italiane (IRPEF, busta paga) vanno bene anche nella versione inglese, o preferisci esempi più generici in inglese?
 4. Quale lezione vuoi come prototipo (passo 2)? Suggerisco la **lezione 7 (interesse composto)**: è la più visiva e mostra bene giochi, ripasso e quiz.
