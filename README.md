@@ -15,7 +15,16 @@ Lezioni pronte: **1** (il denaro e le tue scelte), **2** (il budget), **3** (ris
 - `assets/js/lesson-engine.js`: motore comune; aggiunge a ogni lezione il ripasso delle lezioni precedenti e il quiz finale all'80%.
 - `assets/js/questions.js`: banca delle domande (IT/EN), ognuna legata a un concetto.
 - `assets/js/store.js`: progressi nel browser (localStorage). Le lezioni si sbloccano solo superando il quiz della precedente. Le risposte sbagliate entrano nel mazzo di ripasso ed escono dopo 2 risposte giuste di fila.
-- Ogni quiz completato genera un evento `quiz_completed` (schema in `store.js`) che finisce in una coda `outbox`. Al passo 3 basterà impostare `window.JRI_SYNC` per inviarlo a Supabase e mostrarlo nella dashboard del docente.
+- Ogni quiz completato genera un evento `quiz_completed` (schema in `store.js`) che finisce in una coda `outbox`; `assets/js/sync.js` la invia a Supabase quando lo studente è entrato in una classe.
+
+### Classifica e area docente (Supabase)
+
+- `leaderboard.html`: classifica della propria classe, con podio. Mostra solo nickname, avatar e punti.
+- `teacher.html`: il docente crea una classe (codice + password) e vede nomi completi, % migliore per lezione, tentativi, concetti sbagliati; esporta in CSV e può togliere uno studente.
+- Punti: miglior % di ogni quiz × 10, +300 per lezione superata, +20 per giorno di serie (max 30).
+- `supabase/schema.sql`: tabelle con RLS senza policy (nessun accesso diretto) e funzioni RPC che controllano chi chiama. Lo studente è riconosciuto da un segreto casuale nel browser (nel database solo l'impronta sha256); la password docente è salvata con bcrypt.
+- `assets/js/config.js`: URL del progetto e chiave pubblica (publishable).
+- Limite noto: i quiz si correggono nel browser, quindi uno studente esperto potrebbe falsificare un risultato. Il server ricalcola percentuale e superamento e accetta solo valori coerenti.
 
 ### Aggiungere una lezione
 

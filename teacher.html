@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Area docente · Teacher area</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧑‍🏫</text></svg>">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style> main { max-width: 1100px; } </style>
+</head>
+<body>
+  <main>
+    <p class="small"><a href="index.html" data-it="← Mappa del corso" data-en="← Course map"></a></p>
+    <h1>🧑‍🏫 <span data-it="Area docente" data-en="Teacher area"></span></h1>
+
+    <section class="card" id="login-card">
+      <h2 data-it="Apri i risultati di una classe" data-en="Open a class's results"></h2>
+      <label class="field"><span data-it="Codice classe" data-en="Class code"></span><input id="t-code" maxlength="20" autocapitalize="characters"></label>
+      <label class="field"><span data-it="Password docente" data-en="Teacher password"></span><input id="t-pw" type="password" autocomplete="current-password"></label>
+      <button class="btn primary block" id="t-open" data-it="Apri" data-en="Open"></button>
+      <p class="small" id="t-msg" role="status"></p>
+    </section>
+
+    <section class="card" id="create-card">
+      <h2 data-it="Crea una nuova classe" data-en="Create a new class"></h2>
+      <p class="small muted" data-it="Il codice classe lo darai agli studenti (es. 3A-2026). La password serve solo a te per vedere i risultati: almeno 8 caratteri, non darla agli studenti."
+         data-en="You'll give the class code to students (e.g. 3A-2026). The password is only for you to see results: at least 8 characters, don't share it with students."></p>
+      <label class="field"><span data-it="Codice classe (lettere, numeri, trattino)" data-en="Class code (letters, numbers, dash)"></span><input id="c-code" maxlength="20" autocapitalize="characters"></label>
+      <label class="field"><span data-it="Nome della classe (facoltativo)" data-en="Class name (optional)"></span><input id="c-name" maxlength="60"></label>
+      <label class="field"><span data-it="Password docente" data-en="Teacher password"></span><input id="c-pw" type="password" autocomplete="new-password"></label>
+      <button class="btn block" id="c-create" data-it="Crea classe" data-en="Create class"></button>
+      <p class="small" id="c-msg" role="status"></p>
+    </section>
+
+    <section class="card" id="results" hidden>
+      <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap">
+        <h2 style="margin:0" id="r-title"></h2>
+        <span class="row" style="gap:6px"><button class="btn" id="r-refresh">🔄</button><button class="btn" id="r-csv">⬇️ CSV</button><button class="btn" id="r-logout" data-it="Esci" data-en="Log out"></button></span>
+      </div>
+      <div class="stats" id="r-stats"></div>
+      <h3 data-it="Concetti più sbagliati dalla classe" data-en="Concepts the class misses most"></h3>
+      <p id="r-concepts" class="small"></p>
+      <div class="t-table-wrap"><table class="t-table" id="r-table"></table></div>
+      <p class="small muted" data-it="% = miglior risultato nel quiz della lezione (✅ superata, tra parentesi i tentativi). 🗑️ toglie lo studente e i suoi risultati (es. nickname non adatto)."
+         data-en="% = best result in the lesson quiz (✅ passed, attempts in brackets). 🗑️ removes the student and their results (e.g. an inappropriate nickname)."></p>
+    </section>
+  </main>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/sync.js"></script>
+  <script src="assets/js/header.js"></script>
+  <script src="assets/js/course.js"></script>
+  <script>
+  (function () {
+    const { tr, num } = I18N;
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    const SKEY = 'jri-teacher';
+    let auth = null, data = null;
+    try { auth = JSON.parse(sessionStorage.getItem(SKEY) || 'null'); } catch (e) {}
+
+    const fmtDate = s => s ? new Date(s).toLocaleDateString(I18N.lang === 'it' ? 'it-IT' : 'en-IE', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+    const LESSONS = COURSE.filter(l => l.href).map(l => l.id);
+
+    function render() {
+      $('results').hidden = !data; $('login-card').hidden = !!data; $('create-card').hidden = !!data;
+      if (!data) return;
+      const st = data.students;
+      $('r-title').textContent = `${data.class_name || ''} · ${data.class}`;
+      const avg = st.length ? Math.round(st.reduce((a, s) => a + s.lessons_passed, 0) / st.length * 10) / 10 : 0;
+      const active7 = st.filter(s => Date.now() - new Date(s.last_seen) < 7 * 864e5).length;
+      $('r-stats').innerHTML = `
+        <div class="stat"><b>${st.length}</b><span>${tr({ it: 'studenti', en: 'students' })}</span></div>
+        <div class="stat"><b>${num(avg)}</b><span>${tr({ it: 'lezioni superate in media', en: 'lessons passed on average' })}</span></div>
+        <div class="stat"><b>${active7}</b><span>${tr({ it: 'attivi negli ultimi 7 giorni', en: 'active in the last 7 days' })}</span></div>`;
+      const cc = {};
+      st.forEach(s => s.wrong_concepts.forEach(w => { cc[w.concept] = (cc[w.concept] || 0) + w.n; }));
+      const top = Object.entries(cc).sort((a, b) => b[1] - a[1]).slice(0, 10);
+      $('r-concepts').innerHTML = top.length ? top.map(([c, n]) => `<span class="pill">${esc(c)} × ${n}</span>`).join(' ') : tr({ it: 'Ancora nessun errore registrato.', en: 'No mistakes recorded yet.' });
+      $('r-table').innerHTML = `<thead><tr><th>#</th><th>${tr({ it: 'Studente', en: 'Student' })}</th><th>${tr({ it: 'Punti', en: 'Points' })}</th>
+        ${LESSONS.map(id => `<th class="l">L${id}</th>`).join('')}<th>🔥</th><th>🪙</th><th>${tr({ it: 'Concetti da ripassare', en: 'Concepts to review' })}</th><th>${tr({ it: 'Ultimo accesso', en: 'Last seen' })}</th><th></th></tr></thead>
+        <tbody>${st.map((s, i) => `<tr>
+          <td>${i + 1}</td>
+          <td><b>${esc(s.full_name)}</b><div class="small muted">${esc(s.avatar)} ${esc(s.nickname)}</div></td>
+          <td><b>${num(s.points, 0)}</b></td>
+          ${LESSONS.map(id => { const l = s.lessons[id]; return `<td class="l">${l ? `<span class="${l.passed ? 't-ok' : 't-ko'}">${l.passed ? '✅ ' : ''}${l.best}%</span> <span class="small muted">(${l.attempts})</span>` : '–'}</td>`; }).join('')}
+          <td>${s.streak}</td><td>${s.coins}</td>
+          <td class="t-concepts">${s.wrong_concepts.map(w => `${esc(w.concept)} ×${w.n}`).join(', ')}</td>
+          <td class="small">${fmtDate(s.last_seen)}</td>
+          <td><button class="t-remove" data-id="${s.id}" data-nick="${esc(s.nickname)}" title="${tr({ it: 'Togli dalla classe', en: 'Remove from class' })}">🗑️</button></td>
+        </tr>`).join('')}</tbody>`;
+    }
+
+    async function open() {
+      $('t-msg').textContent = '⏳';
+      try {
+        data = await Sync.rpc('teacher_results', { p_code: auth.code, p_password: auth.pw });
+        sessionStorage.setItem(SKEY, JSON.stringify(auth));
+        $('t-msg').textContent = '';
+      } catch (e) {
+        data = null; sessionStorage.removeItem(SKEY);
+        $('t-msg').textContent = '⚠️ ' + (String(e.message).includes('wrong_password')
+          ? tr({ it: 'Codice classe o password non corretti.', en: 'Wrong class code or password.' })
+          : tr({ it: 'Server non raggiungibile.', en: 'Server unreachable.' }));
+      }
+      render();
+    }
+
+    $('t-open').addEventListener('click', () => { auth = { code: $('t-code').value.trim().toUpperCase(), pw: $('t-pw').value }; open(); });
+    $('r-refresh').addEventListener('click', open);
+    $('r-logout').addEventListener('click', () => { sessionStorage.removeItem(SKEY); auth = data = null; $('t-pw').value = ''; render(); });
+    $('c-create').addEventListener('click', async () => {
+      const code = $('c-code').value.trim().toUpperCase(), pw = $('c-pw').value;
+      $('c-msg').textContent = '⏳';
+      try {
+        const r = await Sync.rpc('create_class', { p_code: code, p_name: $('c-name').value.trim(), p_password: pw });
+        if (!r.ok) {
+          $('c-msg').textContent = '⚠️ ' + tr({
+            bad_code: { it: 'Codice non valido: 3-20 tra lettere, numeri e trattino.', en: 'Invalid code: 3-20 letters, numbers or dashes.' },
+            weak_password: { it: 'La password deve avere almeno 8 caratteri.', en: 'The password must be at least 8 characters.' },
+            code_taken: { it: 'Questo codice esiste già: scegline un altro.', en: 'This code already exists: pick another.' },
+          }[r.error] || { it: 'Errore.', en: 'Error.' });
+          return;
+        }
+        $('c-msg').textContent = '✅ ' + tr({ it: `Classe ${r.class} creata! Dai questo codice agli studenti.`, en: `Class ${r.class} created! Give this code to your students.` });
+        auth = { code: r.class, pw }; open();
+      } catch (e) { $('c-msg').textContent = '⚠️ ' + tr({ it: 'Server non raggiungibile.', en: 'Server unreachable.' }); }
+    });
+    $('r-table').addEventListener('click', async e => {
+      const b = e.target.closest('.t-remove'); if (!b) return;
+      if (!window.confirm(tr({ it: `Togliere ${b.dataset.nick} dalla classe? I suoi risultati verranno cancellati.`, en: `Remove ${b.dataset.nick} from the class? Their results will be deleted.` }))) return;
+      try { await Sync.rpc('teacher_remove_student', { p_code: auth.code, p_password: auth.pw, p_student: b.dataset.id }); open(); } catch (err) { alert(err.message); }
+    });
+    $('r-csv').addEventListener('click', () => {
+      const head = ['rank', 'full_name', 'nickname', 'points', 'lessons_passed', ...LESSONS.map(id => `L${id}_best`), ...LESSONS.map(id => `L${id}_attempts`), 'streak', 'coins', 'wrong_concepts', 'last_seen'];
+      const rows = data.students.map((s, i) => [i + 1, s.full_name, s.nickname, s.points, s.lessons_passed,
+        ...LESSONS.map(id => s.lessons[id] ? s.lessons[id].best : ''), ...LESSONS.map(id => s.lessons[id] ? s.lessons[id].attempts : ''),
+        s.streak, s.coins, s.wrong_concepts.map(w => `${w.concept} x${w.n}`).join('; '), s.last_seen]);
+      const csv = [head, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' }));
+      a.download = `risultati-${data.class}.csv`; a.click();
+    });
+    I18N.onChange(render);
+    if (auth) { $('t-code').value = auth.code; open(); }
+  })();
+  </script>
+</body>
+</html>
