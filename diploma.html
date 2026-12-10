@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diploma di Investitore Junior · Junior Investor Diploma</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <main>
+    <p class="small"><a href="index.html" data-it="← Mappa del corso" data-en="← Course map"></a></p>
+    <div id="dip"></div>
+  </main>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/sync.js"></script>
+  <script src="assets/js/header.js"></script>
+  <script src="assets/js/confetti.js"></script>
+  <script src="assets/js/pdf.js"></script>
+  <script src="assets/js/diploma.js"></script>
+  <script>
+    (function () {
+      const { tr } = I18N;
+      const L = (it, en) => ({ it, en });
+      const box = document.getElementById('dip');
+      const preview = /[?&](anteprima|preview)\b/.test(location.search);
+      const l = Store.lesson(13);
+      const passed = Store.isPassed(13);
+      const percent = passed ? l.bestPercent : 100;
+      const date = passed ? l.passedAt : new Date().toISOString();
+      let name = localStorage.getItem('jri-diploma-name') || Store.profile.name || '';
+      const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      function view() {
+        if (!passed && !preview) {
+          box.innerHTML = `<section class="card center fade-in">
+            <div class="big-number">🔒</div>
+            <h2>${tr(L('Diploma non ancora ottenuto', 'Diploma not earned yet'))}</h2>
+            <p>${tr(L('Supera l\'esame finale della lezione 13 con almeno l\'80% per ottenerlo.', 'Pass the lesson 13 final exam with at least 80% to earn it.'))}</p>
+            <a class="btn primary block" href="lesson-13.html">${tr(L('Vai alla lezione 13', 'Go to lesson 13'))}</a></section>`;
+          return;
+        }
+        box.innerHTML = `<section class="card center fade-in">
+          <div class="badge-big pop">🎓<span>${tr(L('Investitore Junior', 'Junior Investor'))}</span></div>
+          <h2>${passed ? tr(L('Complimenti! 🎉', 'Congratulations! 🎉')) : tr(L('Anteprima del diploma (docente)', 'Diploma preview (teacher)'))}</h2>
+          <p>${tr(L(`Hai superato l'esame finale con il <b>${percent}%</b>. Scrivi il tuo nome e cognome come vuoi che appaiano sul diploma.`, `You passed the final exam with <b>${percent}%</b>. Type your full name as you want it on the diploma.`))}</p>
+          <label class="field" style="text-align:left"><span>${tr(L('Nome e cognome', 'Full name'))}</span>
+            <input id="dip-name" type="text" maxlength="50" value="${esc(name)}" autocomplete="name"></label>
+          <button class="btn primary block" id="dip-go" ${name.trim() ? '' : 'disabled'}>${tr(L('⬇️ Scarica il diploma (PDF)', '⬇️ Download the diploma (PDF)'))}</button>
+          <p class="small muted">${tr(L('Il PDF si può stampare o mandare al docente.', 'You can print the PDF or send it to your teacher.'))}</p>
+        </section>`;
+        const inp = document.getElementById('dip-name'), go = document.getElementById('dip-go');
+        inp.addEventListener('input', () => { name = inp.value; go.disabled = !name.trim(); localStorage.setItem('jri-diploma-name', name); });
+        go.addEventListener('click', () => {
+          Diploma.download({ name: name.trim(), percent, date });
+          window.confetti && confetti(120);
+        });
+      }
+      view();
+      I18N.onChange(view);
+    })();
+  </script>
+</body>
+</html>

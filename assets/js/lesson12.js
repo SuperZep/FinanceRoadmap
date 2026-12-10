@@ -200,6 +200,7 @@
     quizSize: 10,
     badge: { icon: '🛡️', name: L('Scudo anti-rischio', 'Risk shield') },
     next: L('Il tuo piano da Investitore Junior', 'Your Junior Investor plan'),
+    nextHref: 'lesson-13.html',
     steps: [
       { key: 'hook', label: L('Il gancio', 'The hook'), view: hook },
       { key: 'crypto', label: L('Cripto e volatilità', 'Crypto and volatility'), view: crypto },

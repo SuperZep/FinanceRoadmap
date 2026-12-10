@@ -25,6 +25,7 @@
       <div class="diploma-bar">
         <div class="lbl"><span>🎓 <span data-it="Verso il diploma" data-en="Towards your diploma"></span></span><span id="dip-count">0/13</span></div>
         <div class="track"><div id="dip-fill" style="width:0"></div></div>
+        <a id="dip-link" class="btn block" href="diploma.html" hidden data-it="🎓 Il tuo diploma: aprilo e scaricalo" data-en="🎓 Your diploma: open and download it"></a>
       </div>
     </section>
 
@@ -53,7 +54,7 @@
 
     <section class="card">
       <h2 data-it="Il tuo percorso 🗺️" data-en="Your path 🗺️"></h2>
-      <p class="small muted" data-it="Sono pronte le lezioni da 1 a 12. Manca solo la finale: il tuo piano da Investitore Junior." data-en="Lessons 1 to 12 are ready. Only the final one is missing: your Junior Investor plan."></p>
+      <p class="small muted" data-it="Tutte le 13 lezioni sono pronte. Supera l&#39;esame finale per ottenere il diploma!" data-en="All 13 lessons are ready. Pass the final exam to earn your diploma!"></p>
       <div class="path" id="lessons"></div>
     </section>
     <p class="small muted center"><a href="leaderboard.html">🏆 <span data-it="Classifica" data-en="Leaderboard"></span></a> · <a href="teacher.html">🧑‍🏫 <span data-it="Area docente" data-en="Teacher area"></span></a></p>
@@ -143,6 +144,7 @@
       document.getElementById('st-passed').textContent = passedN;
       document.getElementById('dip-count').textContent = `${passedN}/${COURSE.length}`;
       document.getElementById('dip-fill').style.width = `${(passedN / COURSE.length) * 100}%`;
+      document.getElementById('dip-link').hidden = !Store.isPassed(13);
       const name = Store.profile.name;
       document.getElementById('hello').textContent = name
         ? tr({ it: `Ciao ${name}! 👋`, en: `Hi ${name}! 👋` })

@@ -1,4 +1,4 @@
-/* Mappa del corso: 13 lezioni. Esistono le lezioni 1-12; manca la 13 (finale). */
+/* Mappa del corso: 13 lezioni. Tutte le lezioni esistono. */
 (function () {
   const L = (it, en) => ({ it, en });
   window.COURSE = [
@@ -14,6 +14,6 @@
     { id: 10, icon: '🌡️', href: 'lesson-10.html', title: L('Rischio, asset e tassi d\'interesse', 'Risk, assets and interest rates') },
     { id: 11, icon: '🧭', href: 'lesson-11.html', title: L('Le scuole di pensiero sul portafoglio', 'Schools of thought in portfolio management') },
     { id: 12, icon: '🪙', href: 'lesson-12.html', title: L('Cripto e assicurazioni', 'Crypto and insurance') },
-    { id: 13, icon: '🎓', title: L('Il tuo piano da Investitore Junior', 'Your Junior Investor plan') },
+    { id: 13, icon: '🎓', href: 'lesson-13.html', title: L('Il tuo piano da Investitore Junior', 'Your Junior Investor plan') },
   ];
 })();

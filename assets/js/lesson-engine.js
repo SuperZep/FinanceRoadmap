@@ -6,6 +6,7 @@
  * LessonKit.start({
  *   id, state, steps: [{ key, label, view }], clicks, inputs, after,
  *   reviewFrom: [numeri lezione], quizSize, concepts, badge: { icon, name }, next: titolo lezione dopo
+ *   (facoltativi, per l'esame finale: buildQuiz, quizLabel, passTitle, passExtra)
  * })
  */
 (function () {
@@ -86,6 +87,7 @@
   }
 
   function buildQuiz(cfg) {
+    if (cfg.buildQuiz) return cfg.buildQuiz();
     const bank = Questions.forLesson(cfg.id);
     const missed = Store.deckItems(i => i.lessonId === cfg.id).map(i => Questions.get(i.qid)).filter(Boolean);
     const rest = Questions.shuffle(bank.filter(q => !missed.includes(q)));
@@ -97,7 +99,7 @@
     const n = Q.questions.length, need = Math.ceil(n * Store.PASS_MARK);
     if (!Q.result) {
       return `
-        <h2>${tr(L('Quiz finale 🏁', 'Final quiz 🏁'))}</h2>
+        <h2>${tr(cfg.quizTitle || L('Quiz finale', 'Final quiz'))} 🏁</h2>
         <p>${tr(L(`${n} domande. Ti serve almeno l'80% (${need} su ${n}) per superare la lezione${cfg.next ? ' e sbloccare la successiva' : ''}.`,
           `${n} questions. You need at least 80% (${need} out of ${n}) to pass the lesson${cfg.next ? ' and unlock the next one' : ''}.`))}</p>
         <div id="runner"></div>`;
@@ -107,11 +109,12 @@
     return `
       <div class="center fade-in">
         <div class="result-ring ${r.passed ? 'pass' : 'fail'}" style="--p:${r.percent}"><span>${r.percent}%</span></div>
-        <h2>${r.passed ? tr(L('Lezione superata! 🎉', 'Lesson passed! 🎉')) : tr(L('Quasi! Riprova 💪', 'Almost! Try again 💪'))}</h2>
+        <h2>${r.passed ? tr(cfg.passTitle || L('Lezione superata! 🎉', 'Lesson passed! 🎉')) : tr(L('Quasi! Riprova 💪', 'Almost! Try again 💪'))}</h2>
         <p>${tr(L(`Hai risposto giusto a ${r.score} domande su ${r.total}.`, `You got ${r.score} out of ${r.total} right.`))}</p>
         ${r.passed ? `
           <div class="badge-big pop">${cfg.badge.icon}<span>${tr(cfg.badge.name)}</span></div>
           <p class="coin-gain">🪙 +${r.coinsEarned} ${tr(L('monete', 'coins'))}</p>
+          ${cfg.passExtra ? cfg.passExtra(r) : ''}
           ${cfg.next ? `<p>🔓 ${tr(L(`Lezione ${cfg.id + 1} sbloccata: "${tr(cfg.next)}".`, `Lesson ${cfg.id + 1} unlocked: "${tr(cfg.next)}".`))}</p>` : ''}
         ` : `
           <p>${tr(L('Ti serve almeno l\'80%. Le nuove domande saranno diverse e mescolate.', 'You need at least 80%. The new questions will be different and shuffled.'))}</p>
@@ -134,6 +137,7 @@
     if (Q.runner) { if (box !== Q.box) box.replaceWith(Q.box); return; }
     Q.box = box;
     Q.runner = QuizRunner(box, Q.questions, {
+      label: cfg.quizLabel,
       onAnswer(q, ok) {
         if (ok) { if (Store.inDeck(q.id)) Store.reviewAnswer(q.id, true); }
         else Store.addToDeck(q, cfg.id);
@@ -207,7 +211,7 @@
     if (cfg.reviewFrom && cfg.reviewFrom.length) {
       steps.push({ key: 'review', label: L('Ripasso', 'Review'), view: s => reviewView(cfg, s), setup: s => reviewSetup(cfg, s) });
     }
-    steps.push({ key: 'quiz', label: L('Quiz finale', 'Final quiz'), view: s => quizView(cfg, s), setup: s => quizSetup(cfg, s) });
+    steps.push({ key: 'quiz', label: cfg.quizTitle || L('Quiz finale', 'Final quiz'), view: s => quizView(cfg, s), setup: s => quizSetup(cfg, s) });
     cur = { cfg, S, steps, el };
 
     const clicks = Object.assign({
