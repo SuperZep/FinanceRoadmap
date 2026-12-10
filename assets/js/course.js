@@ -1,4 +1,4 @@
-/* Mappa del corso: 13 lezioni. Esistono le lezioni 1-7 e 12. */
+/* Mappa del corso: 13 lezioni. Esistono le lezioni 1-12; manca la 13 (finale). */
 (function () {
   const L = (it, en) => ({ it, en });
   window.COURSE = [
@@ -9,10 +9,10 @@
     { id: 5, icon: '🧾', href: 'lesson-5.html', title: L('Lavoro, stipendio e tasse', 'Work, salary and taxes') },
     { id: 6, icon: '⚖️', href: 'lesson-6.html', title: L('Debiti e credito: amici o nemici?', 'Debt and credit: friend or foe?') },
     { id: 7, icon: '❄️', title: L('L\'interesse composto: la magia del tempo', 'Compound interest: the magic of time'), href: 'lesson-7.html' },
-    { id: 8, icon: '🍕', title: L('Investire: azioni, obbligazioni, fondi', 'Investing: stocks, bonds and funds') },
-    { id: 9, icon: '🛡️', title: L('Rischio, diversificazione e truffe', 'Risk, diversification and scams') },
-    { id: 10, icon: '🌡️', title: L('Rischio, asset e tassi d\'interesse', 'Risk, assets and interest rates') },
-    { id: 11, icon: '🧭', title: L('Le scuole di pensiero sul portafoglio', 'Schools of thought in portfolio management') },
+    { id: 8, icon: '🍕', href: 'lesson-8.html', title: L('Investire: azioni, obbligazioni, fondi', 'Investing: stocks, bonds and funds') },
+    { id: 9, icon: '🛡️', href: 'lesson-9.html', title: L('Rischio, diversificazione e truffe', 'Risk, diversification and scams') },
+    { id: 10, icon: '🌡️', href: 'lesson-10.html', title: L('Rischio, asset e tassi d\'interesse', 'Risk, assets and interest rates') },
+    { id: 11, icon: '🧭', href: 'lesson-11.html', title: L('Le scuole di pensiero sul portafoglio', 'Schools of thought in portfolio management') },
     { id: 12, icon: '🪙', href: 'lesson-12.html', title: L('Cripto e assicurazioni', 'Crypto and insurance') },
     { id: 13, icon: '🎓', title: L('Il tuo piano da Investitore Junior', 'Your Junior Investor plan') },
   ];

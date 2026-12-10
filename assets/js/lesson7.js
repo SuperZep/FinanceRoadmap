@@ -231,6 +231,7 @@
     quizSize: 10,
     badge: { icon: '❄️', name: L('Mago della palla di neve', 'Snowball wizard') },
     next: L('Investire: azioni, obbligazioni, fondi', 'Investing: stocks, bonds and funds'),
+    nextHref: 'lesson-8.html',
     steps: [
       { key: 'hook', label: L('Il gancio', 'The hook'), view: hook },
       { key: 'explain', label: L('Come funziona', 'How it works'), view: explain },

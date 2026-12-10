@@ -194,7 +194,6 @@
 
   LessonKit.start({
     id: 12,
-    prevHref: null, // le lezioni 8-11 non ci sono ancora
     state: S,
     concepts: CONCEPTS,
     reviewFrom: [3, 6, 7],

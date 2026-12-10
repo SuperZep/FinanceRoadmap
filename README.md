@@ -8,10 +8,11 @@ Interactive personal-finance course for teenagers (14-19), in Italian and Englis
 
 Sito statico (HTML, CSS, JavaScript senza librerie), pronto per GitHub Pages. Apri `index.html`.
 
-Lezioni pronte: **1-7** (scelte, budget, risparmio, conto e carte, stipendio e tasse, debiti, interesse composto) e **12** (cripto e assicurazioni). Il corso ora ha 13 lezioni: la finale con l'esame è la 13. Ogni lezione si apre solo superando il quiz della precedente; il docente può vederla comunque aggiungendo `?anteprima` all'indirizzo (es. `lesson-6.html?anteprima`).
+Lezioni pronte: **1-12** (scelte, budget, risparmio, conto e carte, stipendio e tasse, debiti, interesse composto, azioni/obbligazioni/ETF, diversificazione e truffe, asset e tassi BCE/FED, scuole di pensiero sul portafoglio, cripto e assicurazioni). Manca la 13 (piano finale ed esame). Il corso ora ha 13 lezioni: la finale con l'esame è la 13. Ogni lezione si apre solo superando il quiz della precedente; il docente può vederla comunque aggiungendo `?anteprima` all'indirizzo (es. `lesson-6.html?anteprima`).
 
 - `index.html`: percorso del corso, nome e codice classe, monete, serie di giorni, mazzo di ripasso.
 - `lesson-N.html` + `assets/js/lessonN.js`: i passi di ogni lezione (gancio, spiegazione, gioco...).
+- `assets/js/charts.js`: piccoli grafici a linee in SVG (lezioni 8-11).
 - `assets/js/lesson-engine.js`: motore comune; aggiunge a ogni lezione il ripasso delle lezioni precedenti e il quiz finale all'80%.
 - `assets/js/questions.js`: banca delle domande (IT/EN), ognuna legata a un concetto.
 - `assets/js/store.js`: progressi nel browser (localStorage). Le lezioni si sbloccano solo superando il quiz della precedente. Le risposte sbagliate entrano nel mazzo di ripasso ed escono dopo 2 risposte giuste di fila.
