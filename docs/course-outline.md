@@ -11,7 +11,7 @@
   2. **Spiegazione a piccoli passi** (5-8 min): schede brevi con un'idea per schermata, esempi in euro, illustrazioni.
   3. **Gioco o simulazione** (5 min): l'attività interattiva della lezione.
   4. **Ripasso** (2 min): 3 domande sui concetti delle lezioni precedenti (ripetizione dilazionata).
-  5. **Quiz finale** (3-5 min): 8-10 domande. Superato con l'**80%**. Si può ripetere, con domande mescolate e nuove varianti.
+  5. **Quiz finale** (3-5 min): 8-10 domande. Superato con l'**80%**. Si può ripetere, con domande mescolate e nuove varianti. **La lezione successiva si sblocca solo superando il quiz** (deciso da Giuseppe).
 - **Ripetizione fino ad assimilazione:** ogni concetto chiave ha un "mazzo" di domande. Le domande sbagliate tornano nei ripassi delle lezioni successive finché lo studente non risponde giusto 2 volte di fila.
 - **Divertimento:** punti (monete virtuali), un salvadanaio-avatar che cresce, badge per ogni lezione, serie di giorni consecutivi.
 - **Diploma "Investitore Junior":** si sblocca superando tutti i quiz e l'esame finale (lezione 12) con almeno l'80%. PDF con nome, data e punteggio.
@@ -290,9 +290,13 @@
 
 Ogni lezione aggiunge parole a un glossario bilingue sempre consultabile: bisogno / need, desiderio / want, costo-opportunità / opportunity cost, budget, entrate / income, uscite / expenses, fondo emergenze / emergency fund, conto corrente / current account, IBAN, commissione / fee, lordo / gross, netto / net, interesse / interest, TAN / nominal rate, TAEG / APR, interesse composto / compound interest, inflazione / inflation, azione / stock, obbligazione / bond, ETF, diversificazione / diversification, schema Ponzi / Ponzi scheme, classe di asset / asset class, banca centrale / central bank, tasso di riferimento / policy rate, aspettative / expectations, gestione passiva / passive investing, gestione attiva / active investing, ribilanciamento / rebalancing.
 
-## Domande aperte per Giuseppe
+## Decisioni prese
 
-1. Le 12 lezioni e l'ordine vanno bene? Vuoi aggiungere temi (per esempio cripto, assicurazioni, pensione, Erasmus e studio all'estero)?
-2. Il quiz va superato all'80% per sbloccare la lezione successiva, oppure le lezioni restano sempre aperte?
-3. Gli esempi in euro e con regole italiane (IRPEF, busta paga) vanno bene anche nella versione inglese, o preferisci esempi più generici in inglese?
-4. Quale lezione vuoi come prototipo (passo 2)? Suggerisco la **lezione 7 (interesse composto)**: è la più visiva e mostra bene giochi, ripasso e quiz.
+- Le lezioni si sbloccano solo superando il quiz della lezione precedente (80%).
+- Il prototipo (passo 2) è la **lezione 7, L'interesse composto**.
+- Aggiunte da Giuseppe: lezione 10 (rischio, asset e tassi FED/BCE) e lezione 11 (scuole di pensiero sul portafoglio).
+
+## Domande ancora aperte
+
+1. Vuoi aggiungere altri temi (per esempio cripto, assicurazioni, pensione, Erasmus e studio all'estero)?
+2. Gli esempi in euro e con regole italiane (IRPEF, busta paga) vanno bene anche nella versione inglese, o preferisci esempi più generici in inglese?
