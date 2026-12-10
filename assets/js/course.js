@@ -1,13 +1,13 @@
-/* Mappa del corso: 12 lezioni. Esistono le lezioni 1, 2, 3 e 7 (prototipo). */
+/* Mappa del corso: 12 lezioni. Esistono le lezioni 1-7. */
 (function () {
   const L = (it, en) => ({ it, en });
   window.COURSE = [
     { id: 1, icon: '🧠', href: 'lesson-1.html', title: L('Il denaro e le tue scelte', 'Money and your choices') },
     { id: 2, icon: '📊', href: 'lesson-2.html', title: L('Il budget: dai un lavoro a ogni euro', 'Budgeting: give every euro a job') },
     { id: 3, icon: '🎯', href: 'lesson-3.html', title: L('Risparmiare con un obiettivo', 'Saving with a goal') },
-    { id: 4, icon: '💳', title: L('Conto, carte e pagamenti digitali', 'Bank accounts, cards and digital payments') },
-    { id: 5, icon: '🧾', title: L('Lavoro, stipendio e tasse', 'Work, salary and taxes') },
-    { id: 6, icon: '⚖️', title: L('Debiti e credito: amici o nemici?', 'Debt and credit: friend or foe?') },
+    { id: 4, icon: '💳', href: 'lesson-4.html', title: L('Conto, carte e pagamenti digitali', 'Bank accounts, cards and digital payments') },
+    { id: 5, icon: '🧾', href: 'lesson-5.html', title: L('Lavoro, stipendio e tasse', 'Work, salary and taxes') },
+    { id: 6, icon: '⚖️', href: 'lesson-6.html', title: L('Debiti e credito: amici o nemici?', 'Debt and credit: friend or foe?') },
     { id: 7, icon: '❄️', title: L('L\'interesse composto: la magia del tempo', 'Compound interest: the magic of time'), href: 'lesson-7.html' },
     { id: 8, icon: '🍕', title: L('Investire: azioni, obbligazioni, fondi', 'Investing: stocks, bonds and funds') },
     { id: 9, icon: '🛡️', title: L('Rischio, diversificazione e truffe', 'Risk, diversification and scams') },

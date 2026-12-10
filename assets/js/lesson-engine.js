@@ -188,6 +188,19 @@
 
   function start(cfg) {
     const el = document.getElementById('lesson');
+    // Lezione ancora chiusa: si apre solo superando il quiz della precedente.
+    // (?anteprima nell'indirizzo la apre comunque, per il docente.)
+    if (!Store.isUnlocked(cfg.id) && !/[?&](anteprima|preview)\b/.test(location.search)) {
+      const locked = () => `<section class="card center fade-in">
+        <div class="big-number">🔒</div>
+        <h2>${tr(L('Lezione ancora chiusa', 'Lesson still locked'))}</h2>
+        <p>${tr(L(`Supera il quiz della lezione ${cfg.id - 1} con almeno l'80% per aprirla.`, `Pass the lesson ${cfg.id - 1} quiz with at least 80% to open it.`))}</p>
+        <a class="btn primary block" href="lesson-${cfg.id - 1}.html">${tr(L('Vai alla lezione ', 'Go to lesson '))}${cfg.id - 1}</a>
+        <a class="btn block" style="margin-top:10px" href="index.html">${tr(L('Mappa del corso', 'Course map'))}</a></section>`;
+      el.innerHTML = locked();
+      I18N.onChange(() => { el.innerHTML = locked(); });
+      return null;
+    }
     const S = Object.assign(cfg.state || {}, { step: 0, review: null, quiz: null });
     const steps = cfg.steps.slice();
     if (cfg.reviewFrom && cfg.reviewFrom.length) {

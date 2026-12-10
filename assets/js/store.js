@@ -10,7 +10,7 @@
   const KEY = 'jri-progress-v1';
   const PASS_MARK = 0.8;            // 80% per superare un quiz
   const STREAK_TO_MASTER = 2;       // giuste 2 volte di fila -> esce dal mazzo
-  const PROTOTYPE_OPEN = [7];       // lezioni aperte per il prototipo
+  const PROTOTYPE_OPEN = [];        // lezioni aperte a tutti per prova (nessuna: si sblocca solo col quiz)
 
   const empty = () => ({
     profile: { name: '', classCode: '' },
