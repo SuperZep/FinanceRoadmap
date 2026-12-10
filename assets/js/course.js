@@ -1,0 +1,18 @@
+/* Mappa del corso: 12 lezioni. Solo la 7 esiste nel prototipo. */
+(function () {
+  const L = (it, en) => ({ it, en });
+  window.COURSE = [
+    { id: 1, icon: '🤔', title: L('Il denaro e le tue scelte', 'Money and your choices') },
+    { id: 2, icon: '📊', title: L('Il budget: dai un lavoro a ogni euro', 'Budgeting: give every euro a job') },
+    { id: 3, icon: '🎯', title: L('Risparmiare con un obiettivo', 'Saving with a goal') },
+    { id: 4, icon: '💳', title: L('Conto, carte e pagamenti digitali', 'Bank accounts, cards and digital payments') },
+    { id: 5, icon: '🧾', title: L('Lavoro, stipendio e tasse', 'Work, salary and taxes') },
+    { id: 6, icon: '⚖️', title: L('Debiti e credito: amici o nemici?', 'Debt and credit: friend or foe?') },
+    { id: 7, icon: '❄️', title: L('L\'interesse composto: la magia del tempo', 'Compound interest: the magic of time'), href: 'lesson-7.html' },
+    { id: 8, icon: '🍕', title: L('Investire: azioni, obbligazioni, fondi', 'Investing: stocks, bonds and funds') },
+    { id: 9, icon: '🛡️', title: L('Rischio, diversificazione e truffe', 'Risk, diversification and scams') },
+    { id: 10, icon: '🌡️', title: L('Rischio, asset e tassi d\'interesse', 'Risk, assets and interest rates') },
+    { id: 11, icon: '🧭', title: L('Le scuole di pensiero sul portafoglio', 'Schools of thought in portfolio management') },
+    { id: 12, icon: '🎓', title: L('Il tuo piano da Investitore Junior', 'Your Junior Investor plan') },
+  ];
+})();

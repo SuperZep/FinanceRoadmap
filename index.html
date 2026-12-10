@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Investitore Junior · Junior Investor</title>
+  <meta name="description" content="Corso di educazione finanziaria per ragazzi delle superiori">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐷</text></svg>">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <main>
+    <section class="card hero">
+      <h1 data-it="Diventa un Investitore Junior" data-en="Become a Junior Investor"></h1>
+      <p data-it="12 lezioni brevi su soldi, risparmio e investimenti. Ogni lezione ha un gioco e un quiz: superalo con l'80% per sbloccare la successiva. Alla fine, il diploma!"
+         data-en="12 short lessons about money, saving and investing. Each lesson has a game and a quiz: pass it with 80% to unlock the next one. At the end, your diploma!"></p>
+    </section>
+
+    <section class="card" id="profile">
+      <h2 data-it="Chi sei?" data-en="Who are you?"></h2>
+      <label class="field"><span data-it="Il tuo nome" data-en="Your name"></span><input id="name" autocomplete="given-name" maxlength="40"></label>
+      <label class="field"><span data-it="Codice classe (te lo dà il docente, facoltativo)" data-en="Class code (from your teacher, optional)"></span><input id="classCode" maxlength="20" autocapitalize="characters"></label>
+      <p class="small muted" data-it="Per ora tutto resta salvato solo su questo dispositivo." data-en="For now everything is saved on this device only."></p>
+    </section>
+
+    <section class="card" id="review-card" hidden>
+      <h2>🔁 <span data-it="Il tuo mazzo di ripasso" data-en="Your review deck"></span></h2>
+      <p id="review-text"></p>
+      <div id="review-area"></div>
+      <button class="btn primary block" id="review-start" data-it="Ripassa ora" data-en="Review now"></button>
+    </section>
+
+    <section>
+      <h2 data-it="Le lezioni" data-en="Lessons"></h2>
+      <p class="note" data-it="Prototipo: per provarla, la lezione 7 è già aperta. Le altre lezioni arriveranno nei prossimi passi."
+         data-en="Prototype: lesson 7 is already open so you can try it. The other lessons will come in the next steps."></p>
+      <ul class="lessons" id="lessons"></ul>
+    </section>
+  </main>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/header.js"></script>
+  <script src="assets/js/course.js"></script>
+  <script src="assets/js/questions.js"></script>
+  <script src="assets/js/quiz.js"></script>
+  <script>
+  (function () {
+    const { tr } = I18N;
+    const name = document.getElementById('name');
+    const code = document.getElementById('classCode');
+    name.value = Store.profile.name; code.value = Store.profile.classCode;
+    name.addEventListener('input', () => Store.setProfile({ name: name.value.trim() }));
+    code.addEventListener('input', () => Store.setProfile({ classCode: code.value.trim().toUpperCase() }));
+
+    function renderLessons() {
+      document.getElementById('lessons').innerHTML = COURSE.map(l => {
+        const passed = Store.isPassed(l.id);
+        const unlocked = Store.isUnlocked(l.id);
+        const exists = !!l.href;
+        let status, cls = 'lesson-item';
+        if (passed) { status = tr({ it: '✅ Superata', en: '✅ Passed' }) + ` · ${Store.lesson(l.id).bestPercent}%`; cls += ' passed'; }
+        else if (unlocked && exists) { status = tr({ it: '▶️ Inizia', en: '▶️ Start' }); cls += ' open'; }
+        else if (unlocked) { status = tr({ it: '🔓 Sbloccata · in arrivo', en: '🔓 Unlocked · coming soon' }); }
+        else { status = tr({ it: '🔒 Supera la lezione ' + (l.id - 1), en: '🔒 Pass lesson ' + (l.id - 1) }); cls += ' locked'; }
+        const inner = `<span class="num">${l.icon}</span>
+          <span class="t">${l.id}. ${tr(l.title)}<span class="s">${status}</span></span>`;
+        return `<li>${exists && unlocked ? `<a class="${cls}" href="${l.href}">${inner}</a>` : `<div class="${cls}">${inner}</div>`}</li>`;
+      }).join('');
+    }
+
+    // Ripasso libero del mazzo (domande sbagliate, finché giuste 2 volte di fila)
+    function renderReview() {
+      const items = Store.deckItems().filter(i => Questions.get(i.qid));
+      const card = document.getElementById('review-card');
+      card.hidden = !items.length;
+      document.getElementById('review-text').textContent = tr({
+        it: `Hai ${items.length} ${items.length === 1 ? 'domanda' : 'domande'} da ripassare. Ognuna esce dal mazzo quando rispondi giusto 2 volte di fila.`,
+        en: `You have ${items.length} question${items.length === 1 ? '' : 's'} to review. Each one leaves the deck when you get it right twice in a row.`,
+      });
+    }
+    document.getElementById('review-start').addEventListener('click', () => {
+      const qs = Store.deckItems().map(i => Questions.get(i.qid)).filter(Boolean).slice(0, 5);
+      const area = document.getElementById('review-area');
+      document.getElementById('review-start').hidden = true;
+      area.className = 'card';
+      let learned = 0;
+      reviewRunner = QuizRunner(area, qs, {
+        onAnswer(q, ok) { if (Store.reviewAnswer(q.id, ok)) learned++; },
+        onDone() {
+          area.innerHTML = `<p><strong>${tr({ it: 'Ripasso finito!', en: 'Review done!' })}</strong> ${tr({ it: 'Domande imparate: ', en: 'Questions mastered: ' })}${learned}</p>`;
+          document.getElementById('review-start').hidden = false;
+          reviewRunner = null;
+          renderReview();
+        },
+      });
+    });
+
+    let reviewRunner = null;
+    renderLessons(); renderReview();
+    I18N.onChange(() => { renderLessons(); renderReview(); if (reviewRunner) reviewRunner.render(); });
+  })();
+  </script>
+</body>
+</html>
