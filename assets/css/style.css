@@ -413,3 +413,8 @@ input[type=range] { width: 100%; accent-color: var(--brand); height: 34px; }
 .t-ko { color: var(--ko); font-weight: 800; }
 .t-concepts { font-size: .78rem; color: var(--muted); }
 .t-remove { border: 0; background: none; cursor: pointer; font-size: 1rem; }
+#refresh, #r-refresh, #r-csv, #r-logout { flex: none; }
+.pod .nm { font-size: .82rem; overflow-wrap: break-word; word-break: normal; }
+@media (max-width: 460px) { .topbar .logo .name { display: none; } }
+.avatar-pick[hidden] { display: none; }
+.field .nick-row input { width: auto; }
