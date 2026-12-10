@@ -8,7 +8,7 @@ Interactive personal-finance course for teenagers (14-19), in Italian and Englis
 
 Sito statico (HTML, CSS, JavaScript senza librerie), pronto per GitHub Pages. Apri `index.html`.
 
-Lezioni pronte: **1-12** (scelte, budget, risparmio, conto e carte, stipendio e tasse, debiti, interesse composto, azioni/obbligazioni/ETF, diversificazione e truffe, asset e tassi BCE/FED, scuole di pensiero sul portafoglio, cripto e assicurazioni). e **13** (gioco "La vita in 10 anni", piano personale in PDF, esame finale di 20 domande da tutte le lezioni e diploma in PDF su `diploma.html`). Il corso ora ha 13 lezioni: la finale con l'esame è la 13. Ogni lezione si apre solo superando il quiz della precedente; il docente può vederla comunque aggiungendo `?anteprima` all'indirizzo (es. `lesson-6.html?anteprima`).
+Lezioni pronte: **1-12** (scelte, budget, risparmio, conto e carte, stipendio e tasse, debiti, interesse composto, azioni/obbligazioni/ETF, diversificazione e truffe, asset e tassi BCE/FED, scuole di pensiero sul portafoglio, cripto e assicurazioni) e **13** (gioco "La vita in 10 anni", piano personale in PDF, esame finale di 20 domande da tutte le lezioni e diploma in PDF su `diploma.html`). Il corso ora ha 13 lezioni: la finale con l'esame è la 13. Ogni lezione si apre solo superando il quiz della precedente; il docente può vederla comunque aggiungendo `?anteprima` all'indirizzo (es. `lesson-6.html?anteprima`).
 
 - `index.html`: percorso del corso, nome e codice classe, monete, serie di giorni, mazzo di ripasso.
 - `lesson-N.html` + `assets/js/lessonN.js`: i passi di ogni lezione (gancio, spiegazione, gioco...).
