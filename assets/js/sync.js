@@ -31,6 +31,15 @@
     return body;
   }
 
+  // Serie di giorni e monete valgono per entrambi i corsi (stesso studente, stesso dispositivo).
+  function totals() {
+    let streak = 0, coins = 0;
+    ['jri-progress-v1', 'jri-pro-progress-v1'].forEach(k => {
+      try { const d = JSON.parse(localStorage.getItem(k) || 'null'); if (d) { coins += d.coins || 0; if (d.streak) streak = Math.max(streak, d.streak.days || 0); } } catch (e) { /* niente */ }
+    });
+    return { streak: Math.max(streak, Store.streak), coins: Math.max(coins, Store.coins) };
+  }
+
   const joined = () => { try { return JSON.parse(localStorage.getItem(CLASS_KEY) || 'null'); } catch (e) { return null; } };
 
   const Sync = {
@@ -49,7 +58,11 @@
 
     async push(events) {
       if (!joined()) throw new Error('not_joined');
-      return rpc('submit_results', { p_secret: secret(), p_events: events || [], p_streak: Store.streak, p_coins: Store.coins });
+      // Il corso Pro numera i moduli 1-11: sul server diventano 101-111 (window.JRI_LESSON_OFFSET).
+      const off = window.JRI_LESSON_OFFSET || 0;
+      const evs = (events || []).map(e => (off && e.lessonId < 100 ? Object.assign({}, e, { lessonId: e.lessonId + off }) : e));
+      const t = totals();
+      return rpc('submit_results', { p_secret: secret(), p_events: evs, p_streak: t.streak, p_coins: t.coins });
     },
 
     leaderboard() { return rpc('get_leaderboard', { p_secret: secret() }); },

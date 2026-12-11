@@ -222,3 +222,8 @@ grant execute on function public.join_class(text, text, text, text, text),
 -- Per un database creato prima, questo allarga il controllo sul numero di lezione.
 alter table public.quiz_results drop constraint if exists quiz_results_lesson_id_check;
 alter table public.quiz_results add constraint quiz_results_lesson_id_check check (lesson_id between 1 and 13);
+
+-- Dicembre 2026: corso 2 "Investitore Professionale". I suoi moduli 1-11 arrivano come
+-- lezioni 101-111 (stessi studenti e classi; i punti si sommano ai due corsi).
+alter table public.quiz_results drop constraint if exists quiz_results_lesson_id_check;
+alter table public.quiz_results add constraint quiz_results_lesson_id_check check ((lesson_id between 1 and 13) or (lesson_id between 101 and 111));
