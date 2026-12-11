@@ -13,6 +13,9 @@
   const { tr } = I18N;
   const L = (it, en) => ({ it, en });
   let cur = null; // lezione attiva
+  // Nome dell'unità ("lezione" nel corso Junior, "modulo" nel corso Pro): cfg.unit
+  const UNIT = { one: L('Lezione', 'Lesson'), low: L('lezione', 'lesson'), many: L('lezioni precedenti', 'earlier lessons') };
+  const U = (cfg, k) => tr((cfg.unit || UNIT)[k]);
 
   /* ---------- helpers per le viste ---------- */
   const btn = (txt, cls, attrs) => `<button class="btn ${cls || ''}" ${attrs || ''}>${tr(txt)}</button>`;
@@ -35,7 +38,7 @@
     if (from.nodeType !== 1) return;
     // data-key diverso = elemento nuovo: lo sostituisco così l'animazione riparte
     if (from.dataset && (from.dataset.key || '') !== (to.dataset.key || '')) { from.replaceWith(to); return; }
-    for (const a of [...from.attributes]) if (!to.hasAttribute(a.name)) from.removeAttribute(a.name);
+    for (const a of [...from.attributes]) if (!to.hasAttribute(a.name) && !(a.name === 'open' && from.nodeName === 'DETAILS')) from.removeAttribute(a.name);
     for (const a of [...to.attributes]) if (from.getAttribute(a.name) !== a.value) from.setAttribute(a.name, a.value);
     if (from.nodeName === 'BUTTON') from.disabled = to.disabled;
     if (from.id === 'runner') return;
@@ -63,8 +66,8 @@
     const ok = R.results.filter(Boolean).length;
     return `
       <h2>${tr(L('Ripasso veloce 🔁', 'Quick review 🔁'))}</h2>
-      <p>${tr(L(`3 domande dalle lezioni precedenti (${cfg.reviewFrom.join(', ')}). Quelle che sbagli tornano nei prossimi ripassi finché non le azzecchi 2 volte di fila.`,
-        `3 questions from earlier lessons (${cfg.reviewFrom.join(', ')}). The ones you miss come back in later reviews until you get them right twice in a row.`))}</p>
+      <p>${tr(L(`3 domande dalle ${U(cfg, 'many')} (${cfg.reviewFrom.join(', ')}). Quelle che sbagli tornano nei prossimi ripassi finché non le azzecchi 2 volte di fila.`,
+        `3 questions from ${U(cfg, 'many')} (${cfg.reviewFrom.join(', ')}). The ones you miss come back in later reviews until you get them right twice in a row.`))}</p>
       <div id="runner"></div>
       ${R.done ? `<div class="callout fade-in">${tr(L(`Ripasso fatto: ${ok} su ${R.results.length}. Ora il quiz finale!`, `Review done: ${ok} of ${R.results.length}. Now the final quiz!`))}</div>` : ''}
       ${nav(R.done, L('Al quiz finale →', 'To the final quiz →'))}`;
@@ -76,7 +79,7 @@
     if (R.runner) { if (box !== R.box) box.replaceWith(R.box); return; }
     R.box = box;
     R.runner = QuizRunner(box, R.questions, {
-      label: q => L(`Lezione ${q.lesson}`, `Lesson ${q.lesson}`),
+      label: q => `${U(cfg, 'one')} ${q.lesson}`,
       onAnswer(q, ok) {
         R.results.push(ok);
         if (Store.inDeck(q.id)) Store.reviewAnswer(q.id, ok);
@@ -100,8 +103,8 @@
     if (!Q.result) {
       return `
         <h2>${tr(cfg.quizTitle || L('Quiz finale', 'Final quiz'))} 🏁</h2>
-        <p>${tr(L(`${n} domande. Ti serve almeno l'80% (${need} su ${n}) per superare la lezione${cfg.next ? ' e sbloccare la successiva' : ''}.`,
-          `${n} questions. You need at least 80% (${need} out of ${n}) to pass the lesson${cfg.next ? ' and unlock the next one' : ''}.`))}</p>
+        <p>${tr(L(`${n} domande. Ti serve almeno l'80% (${need} su ${n}) per superare ${cfg.unit ? 'il' : 'la'} ${U(cfg, 'low')}${cfg.next ? ` e sbloccare ${cfg.unit ? 'il successivo' : 'la successiva'}` : ''}.`,
+          `${n} questions. You need at least 80% (${need} out of ${n}) to pass the ${U(cfg, 'low')}${cfg.next ? ' and unlock the next one' : ''}.`))}</p>
         <div id="runner"></div>`;
     }
     const r = Q.result;
@@ -109,13 +112,13 @@
     return `
       <div class="center fade-in">
         <div class="result-ring ${r.passed ? 'pass' : 'fail'}" style="--p:${r.percent}"><span>${r.percent}%</span></div>
-        <h2>${r.passed ? tr(cfg.passTitle || L('Lezione superata! 🎉', 'Lesson passed! 🎉')) : tr(L('Quasi! Riprova 💪', 'Almost! Try again 💪'))}</h2>
+        <h2>${r.passed ? tr(cfg.passTitle || L(`${U(cfg, 'one')} ${cfg.unit ? 'superato' : 'superata'}! 🎉`, `${U(cfg, 'one')} passed! 🎉`)) : tr(L('Quasi! Riprova 💪', 'Almost! Try again 💪'))}</h2>
         <p>${tr(L(`Hai risposto giusto a ${r.score} domande su ${r.total}.`, `You got ${r.score} out of ${r.total} right.`))}</p>
         ${r.passed ? `
           <div class="badge-big pop">${cfg.badge.icon}<span>${tr(cfg.badge.name)}</span></div>
           <p class="coin-gain">🪙 +${r.coinsEarned} ${tr(L('monete', 'coins'))}</p>
           ${cfg.passExtra ? cfg.passExtra(r) : ''}
-          ${cfg.next ? `<p>🔓 ${tr(L(`Lezione ${cfg.id + 1} sbloccata: "${tr(cfg.next)}".`, `Lesson ${cfg.id + 1} unlocked: "${tr(cfg.next)}".`))}</p>` : ''}
+          ${cfg.next ? `<p>🔓 ${tr(L(`${U(cfg, 'one')} ${cfg.id + 1} ${cfg.unit ? 'sbloccato' : 'sbloccata'}: "${tr(cfg.next)}".`, `${U(cfg, 'one')} ${cfg.id + 1} unlocked: "${tr(cfg.next)}".`))}</p>` : ''}
         ` : `
           <p>${tr(L('Ti serve almeno l\'80%. Le nuove domande saranno diverse e mescolate.', 'You need at least 80%. The new questions will be different and shuffled.'))}</p>
           <p class="coin-gain">🪙 +${r.coinsEarned} ${tr(L('monete per l\'impegno', 'coins for the effort'))}</p>
@@ -124,10 +127,10 @@
           <span class="small muted">${tr(L('Queste domande sono nel tuo mazzo di ripasso e torneranno nelle prossime lezioni.', 'These questions are in your review deck and will come back in the next lessons.'))}</span></div>` : ''}
       </div>
       <div class="row" style="margin-top:12px">
-        ${r.passed ? '' : btn(L('Rivedi la lezione', 'Review the lesson'), '', 'data-restart')}
+        ${r.passed ? '' : btn(L(`Rivedi ${cfg.unit ? 'il' : 'la'} ${U(cfg, 'low')}`, `Review the ${U(cfg, 'low')}`), '', 'data-restart')}
         ${btn(r.passed ? L('Riprova per un punteggio migliore', 'Retry for a better score') : L('Riprova il quiz', 'Retry the quiz'), r.passed ? '' : 'primary', 'data-retry')}
       </div>
-      ${r.passed && cfg.nextHref ? `<a class="btn primary block" style="margin-top:10px" href="${cfg.nextHref}">${tr(L('Vai alla lezione ', 'Go to lesson '))}${cfg.id + 1} →</a>` : ''}
+      ${r.passed && cfg.nextHref ? `<a class="btn primary block" style="margin-top:10px" href="${cfg.nextHref}">${tr(L(`Vai ${cfg.unit ? 'al' : 'alla'} ${U(cfg, 'low')} `, `Go to ${U(cfg, 'low')} `))}${cfg.id + 1} →</a>` : ''}
       <a class="btn ${r.passed && !cfg.nextHref ? 'primary' : ''} block" style="margin-top:10px" href="index.html">${tr(L('Torna alla mappa del corso', 'Back to the course map'))}</a>`;
   }
   function quizSetup(cfg, S) {
@@ -197,10 +200,10 @@
     if (!Store.isUnlocked(cfg.id) && !/[?&](anteprima|preview)\b/.test(location.search)) {
       const locked = () => `<section class="card center fade-in">
         <div class="big-number">🔒</div>
-        <h2>${tr(L('Lezione ancora chiusa', 'Lesson still locked'))}</h2>
-        <p>${tr(L(`Supera il quiz della lezione ${cfg.id - 1} con almeno l'80% per aprirla.`, `Pass the lesson ${cfg.id - 1} quiz with at least 80% to open it.`))}</p>
-        ${cfg.prevHref === null ? `<p class="small muted">${tr(L(`La lezione ${cfg.id - 1} arriverà presto.`, `Lesson ${cfg.id - 1} is coming soon.`))}</p>`
-          : `<a class="btn primary block" href="${cfg.prevHref || `lesson-${cfg.id - 1}.html`}">${tr(L('Vai alla lezione ', 'Go to lesson '))}${cfg.id - 1}</a>`}
+        <h2>${tr(L(`${U(cfg, 'one')} ${cfg.unit ? 'ancora chiuso' : 'ancora chiusa'}`, `${U(cfg, 'one')} still locked`))}</h2>
+        <p>${tr(L(`Supera il quiz ${cfg.unit ? 'del' : 'della'} ${U(cfg, 'low')} ${cfg.id - 1} con almeno l'80% per ${cfg.unit ? 'aprirlo' : 'aprirla'}.`, `Pass the ${U(cfg, 'low')} ${cfg.id - 1} quiz with at least 80% to open it.`))}</p>
+        ${cfg.prevHref === null ? `<p class="small muted">${tr(L(`${U(cfg, 'one')} ${cfg.id - 1}: in arrivo.`, `${U(cfg, 'one')} ${cfg.id - 1} is coming soon.`))}</p>`
+          : `<a class="btn primary block" href="${cfg.prevHref || `lesson-${cfg.id - 1}.html`}">${tr(L(`Vai ${cfg.unit ? 'al' : 'alla'} ${U(cfg, 'low')} `, `Go to ${U(cfg, 'low')} `))}${cfg.id - 1}</a>`}
         <a class="btn block" style="margin-top:10px" href="index.html">${tr(L('Mappa del corso', 'Course map'))}</a></section>`;
       el.innerHTML = locked();
       I18N.onChange(() => { el.innerHTML = locked(); });

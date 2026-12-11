@@ -7,7 +7,7 @@
  * così il docente vedrà i risultati per codice classe.
  */
 (function () {
-  const KEY = 'jri-progress-v1';
+  const KEY = window.JRI_STORE_KEY || 'jri-progress-v1'; // ogni corso ha i suoi progressi
   const PASS_MARK = 0.8;            // 80% per superare un quiz
   const STREAK_TO_MASTER = 2;       // giuste 2 volte di fila -> esce dal mazzo
   const PROTOTYPE_OPEN = [];        // lezioni aperte a tutti per prova (nessuna: si sblocca solo col quiz)

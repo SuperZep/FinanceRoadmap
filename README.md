@@ -35,3 +35,23 @@ Copia `lesson-3.html` e `assets/js/lesson3.js`, cambia numero e passi, aggiungi 
 ### GitHub Pages
 
 Settings → Pages → Build and deployment → Source: *Deploy from a branch* → scegli il branch e la cartella `/ (root)`.
+
+## Corso 2: Investitore Professionale (`pro/`)
+
+Secondo livello, più tecnico, per chi ha finito Investitore Junior o per adulti con basi solide. Stesso motore (lezioni a passi, ripasso dilazionato, quiz all'80% che sblocca il modulo successivo, `?anteprima` per il docente), progressi separati nel browser (chiave `jri-pro-progress-v1`) e tema grafico proprio. Link dalla home del corso Junior.
+
+1. Analisi di bilancio: i tre prospetti collegati, cruscotto degli indici con DuPont, caccia ai segnali d'allarme.
+2. Valutazione d'azienda: CAPM e WACC, **calcolatore DCF** con tabella di sensibilità, multipli dei comparabili, scenari e margine di sicurezza.
+3. Obbligazioni avanzate: prezzo, duration e convessità con shock dei tassi, curva dei tassi, spread di credito e rating.
+4. Macroeconomia e cicli: gioco "Sei la BCE", regola di Taylor, QE/QT, ciclo economico, falchi e colombe.
+5. Teoria del portafoglio: **frontiera efficiente interattiva** (2 e 3 asset), portafoglio tangente e CML, CAPM e alfa, fattori.
+6. Rischio e performance: laboratorio con Sharpe, Sortino, max drawdown, VaR; matematica dei drawdown; trappola del backtest.
+7. Derivati: futures e margin call, call e put, **costruttore di strategie con payoff**, Black-Scholes e greche.
+8. Investimenti alternativi: illiquidità, mappa degli alternativi, costi "2 e 20", rendimenti lisciati.
+9. Finanza comportamentale: prospect theory, riconosci il bias, bolle e crash storici, regole personali (IPS).
+10. Fiscalità, regole ed ESG: 26% / 12,5% / cripto 33%, minusvalenze, bollo e regimi, MiFID II e KID, greenwashing.
+11. Progetto ed esame finale: caso aziendale, DCF e decisione, portafoglio con vincoli, memo d'investimento in PDF, esame di 20 domande e diploma PDF (`pro/diploma.html`).
+
+File: `pro/modulo-N.html` + `pro/assets/js/mN.js`; `pro/assets/js/fin.js` (matematica finanziaria), `xychart.js` (grafici XY), `questions-pro.js` (100 domande), `diploma-pro.js` (PDF). Il motore e i file comuni stanno in `assets/js/` e sono condivisi con il corso Junior.
+
+Per ora i risultati del corso Pro restano nel browser: classifica e area docente valgono solo per il corso Junior.
