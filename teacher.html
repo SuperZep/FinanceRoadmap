@@ -39,11 +39,12 @@
         <span class="row" style="gap:6px"><button class="btn" id="r-refresh">🔄</button><button class="btn" id="r-csv">⬇️ CSV</button><button class="btn" id="r-logout" data-it="Esci" data-en="Log out"></button></span>
       </div>
       <div class="stats" id="r-stats"></div>
+      <div class="row" id="r-course" style="gap:6px;margin:10px 0"></div>
       <h3 data-it="Concetti più sbagliati dalla classe" data-en="Concepts the class misses most"></h3>
       <p id="r-concepts" class="small"></p>
       <div class="t-table-wrap"><table class="t-table" id="r-table"></table></div>
-      <p class="small muted" data-it="% = miglior risultato nel quiz della lezione (✅ superata, tra parentesi i tentativi). 🗑️ toglie lo studente e i suoi risultati (es. nickname non adatto)."
-         data-en="% = best result in the lesson quiz (✅ passed, attempts in brackets). 🗑️ removes the student and their results (e.g. an inappropriate nickname)."></p>
+      <p class="small muted" data-it="% = miglior risultato nel quiz della lezione (✅ superata, tra parentesi i tentativi). Nel corso Pro P1-P10 sono i moduli e P-Es è l'esame finale. 🗑️ toglie lo studente e i suoi risultati (es. nickname non adatto)."
+         data-en="% = best result in the lesson quiz (✅ passed, attempts in brackets). In the Pro course P1-P10 are the modules and P-Es is the final exam. 🗑️ removes the student and their results (e.g. an inappropriate nickname)."></p>
     </section>
   </main>
   <script src="assets/js/i18n.js"></script>
@@ -62,12 +63,20 @@
     try { auth = JSON.parse(sessionStorage.getItem(SKEY) || 'null'); } catch (e) {}
 
     const fmtDate = s => s ? new Date(s).toLocaleDateString(I18N.lang === 'it' ? 'it-IT' : 'en-IE', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
-    const LESSONS = COURSE.filter(l => l.href).map(l => l.id);
+    const JUNIOR = COURSE.filter(l => l.href).map(l => l.id);
+    const PRO = Array.from({ length: 11 }, (_, i) => 101 + i); // moduli Pro 1-11 (11 = esame)
+    const ALL = JUNIOR.concat(PRO);
+    let course = sessionStorage.getItem('jri-teacher-course') || 'junior';
+    const colName = id => id > 100 ? (id === 111 ? 'P-Es' : `P${id - 100}`) : `L${id}`;
 
     function render() {
       $('results').hidden = !data; $('login-card').hidden = !!data; $('create-card').hidden = !!data;
       if (!data) return;
       const st = data.students;
+      const LESSONS = course === 'pro' ? PRO : JUNIOR;
+      const proCount = st.filter(s => Object.keys(s.lessons).some(k => Number(k) > 100)).length;
+      $('r-course').innerHTML = `<button class="btn ${course === 'junior' ? 'primary' : ''}" data-course="junior">🐷 ${tr({ it: 'Corso Junior', en: 'Junior course' })}</button>
+        <button class="btn ${course === 'pro' ? 'primary' : ''}" data-course="pro">📈 ${tr({ it: 'Corso Pro', en: 'Pro course' })} (${proCount})</button>`;
       $('r-title').textContent = `${data.class_name || ''} · ${data.class}`;
       const avg = st.length ? Math.round(st.reduce((a, s) => a + s.lessons_passed, 0) / st.length * 10) / 10 : 0;
       const active7 = st.filter(s => Date.now() - new Date(s.last_seen) < 7 * 864e5).length;
@@ -80,7 +89,7 @@
       const top = Object.entries(cc).sort((a, b) => b[1] - a[1]).slice(0, 10);
       $('r-concepts').innerHTML = top.length ? top.map(([c, n]) => `<span class="pill">${esc(c)} × ${n}</span>`).join(' ') : tr({ it: 'Ancora nessun errore registrato.', en: 'No mistakes recorded yet.' });
       $('r-table').innerHTML = `<thead><tr><th>#</th><th>${tr({ it: 'Studente', en: 'Student' })}</th><th>${tr({ it: 'Punti', en: 'Points' })}</th>
-        ${LESSONS.map(id => `<th class="l">L${id}</th>`).join('')}<th>🔥</th><th>🪙</th><th>${tr({ it: 'Concetti da ripassare', en: 'Concepts to review' })}</th><th>${tr({ it: 'Ultimo accesso', en: 'Last seen' })}</th><th></th></tr></thead>
+        ${LESSONS.map(id => `<th class="l">${colName(id)}</th>`).join('')}<th>🔥</th><th>🪙</th><th>${tr({ it: 'Concetti da ripassare', en: 'Concepts to review' })}</th><th>${tr({ it: 'Ultimo accesso', en: 'Last seen' })}</th><th></th></tr></thead>
         <tbody>${st.map((s, i) => `<tr>
           <td>${i + 1}</td>
           <td><b>${esc(s.full_name)}</b><div class="small muted">${esc(s.avatar)} ${esc(s.nickname)}</div></td>
@@ -110,6 +119,7 @@
 
     $('t-open').addEventListener('click', () => { auth = { code: $('t-code').value.trim().toUpperCase(), pw: $('t-pw').value }; open(); });
     $('r-refresh').addEventListener('click', open);
+    $('r-course').addEventListener('click', e => { const b = e.target.closest('[data-course]'); if (!b) return; course = b.dataset.course; sessionStorage.setItem('jri-teacher-course', course); render(); });
     $('r-logout').addEventListener('click', () => { sessionStorage.removeItem(SKEY); auth = data = null; $('t-pw').value = ''; render(); });
     $('c-create').addEventListener('click', async () => {
       const code = $('c-code').value.trim().toUpperCase(), pw = $('c-pw').value;
@@ -134,9 +144,9 @@
       try { await Sync.rpc('teacher_remove_student', { p_code: auth.code, p_password: auth.pw, p_student: b.dataset.id }); open(); } catch (err) { alert(err.message); }
     });
     $('r-csv').addEventListener('click', () => {
-      const head = ['rank', 'full_name', 'nickname', 'points', 'lessons_passed', ...LESSONS.map(id => `L${id}_best`), ...LESSONS.map(id => `L${id}_attempts`), 'streak', 'coins', 'wrong_concepts', 'last_seen'];
+      const head = ['rank', 'full_name', 'nickname', 'points', 'lessons_passed', ...ALL.map(id => `${colName(id)}_best`), ...ALL.map(id => `${colName(id)}_attempts`), 'streak', 'coins', 'wrong_concepts', 'last_seen'];
       const rows = data.students.map((s, i) => [i + 1, s.full_name, s.nickname, s.points, s.lessons_passed,
-        ...LESSONS.map(id => s.lessons[id] ? s.lessons[id].best : ''), ...LESSONS.map(id => s.lessons[id] ? s.lessons[id].attempts : ''),
+        ...ALL.map(id => s.lessons[id] ? s.lessons[id].best : ''), ...ALL.map(id => s.lessons[id] ? s.lessons[id].attempts : ''),
         s.streak, s.coins, s.wrong_concepts.map(w => `${w.concept} x${w.n}`).join('; '), s.last_seen]);
       const csv = [head, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
       const a = document.createElement('a');

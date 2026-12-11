@@ -54,4 +54,4 @@ Secondo livello, più tecnico, per chi ha finito Investitore Junior o per adulti
 
 File: `pro/modulo-N.html` + `pro/assets/js/mN.js`; `pro/assets/js/fin.js` (matematica finanziaria), `xychart.js` (grafici XY), `questions-pro.js` (100 domande), `diploma-pro.js` (PDF). Il motore e i file comuni stanno in `assets/js/` e sono condivisi con il corso Junior.
 
-Per ora i risultati del corso Pro restano nel browser: classifica e area docente valgono solo per il corso Junior.
+Classifica e area docente includono anche il corso Pro: sul server i moduli 1-11 diventano le lezioni 101-111 (`window.JRI_LESSON_OFFSET`), con stessi studenti e classi. Nell'area docente c'è un selettore Junior / Pro.

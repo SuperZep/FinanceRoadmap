@@ -77,7 +77,7 @@
           <span class="rk">${r.rank <= 3 ? ['🥇', '🥈', '🥉'][r.rank - 1] : r.rank}</span>
           <span class="av">${esc(r.avatar)}</span>
           <span><div class="nm">${esc(r.nickname)}${r.me ? ` <span class="pill">${tr({ it: 'tu', en: 'you' })}</span>` : ''}</div>
-            <div class="meta">✅ ${r.lessons_passed} ${tr({ it: 'lezioni', en: 'lessons' })} · 🔥 ${r.streak}</div></span>
+            <div class="meta">✅ ${r.lessons_passed} ${tr({ it: 'superate', en: 'passed' })} · 🔥 ${r.streak}</div></span>
           <span class="pt">${num(r.points, 0)}</span>
         </li>`).join('');
       msg.textContent = rows.length < 2 ? tr({ it: 'Invita i compagni: più siete, più è divertente!', en: 'Invite your classmates: the more, the merrier!' }) : '';

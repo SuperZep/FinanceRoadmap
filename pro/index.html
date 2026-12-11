@@ -31,7 +31,17 @@
 
     <section class="card" id="profile">
       <h2 data-it="Chi sei? 👋" data-en="Who are you? 👋"></h2>
-      <label class="field"><span data-it="Il tuo nome (per il diploma e il report finale)" data-en="Your name (for the diploma and the final report)"></span><input id="name" autocomplete="name" maxlength="40"></label>
+      <label class="field"><span data-it="Il tuo nome (lo vede solo il docente; va anche sul diploma)" data-en="Your name (only your teacher sees it; also used on the diploma)"></span><input id="name" autocomplete="name" maxlength="40"></label>
+      <div class="class-join">
+        <h3>🏆 <span data-it="Classifica della classe" data-en="Class leaderboard"></span></h3>
+        <p class="small muted" data-it="Se sei già entrato in classe nel corso Junior da questo dispositivo, sei già dentro: i moduli Pro si sommano ai tuoi punti." data-en="If you already joined your class in the Junior course on this device, you're already in: Pro modules add to your points."></p>
+        <label class="field"><span data-it="Codice classe (te lo dà il docente)" data-en="Class code (from your teacher)"></span><input id="classCode" maxlength="20" autocapitalize="characters"></label>
+        <label class="field"><span data-it="Nickname in classifica (niente nome vero!)" data-en="Leaderboard nickname (no real name!)"></span>
+          <div class="nick-row"><button type="button" class="avatar-btn" id="avatar" title="Avatar">📈</button><input id="nickname" maxlength="24"><button type="button" class="btn dice" id="dice" title="Nickname a caso / Random nickname">🎲</button></div></label>
+        <div class="avatar-pick" id="avatar-pick" hidden></div>
+        <button class="btn primary block" id="join" data-it="Entra in classe" data-en="Join class"></button>
+        <p class="small" id="join-status" role="status"></p>
+      </div>
       <p class="small muted" data-it="Consigliato dopo il corso Investitore Junior: diamo per scontati interesse composto, azioni, obbligazioni, ETF e diversificazione." data-en="Recommended after the Junior Investor course: we assume you know compound interest, shares, bonds, ETFs and diversification."></p>
     </section>
 
@@ -52,8 +62,12 @@
   <script src="assets/js/pro-config.js"></script>
   <script src="../assets/js/i18n.js"></script>
   <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/sync.js"></script>
   <script src="../assets/js/header.js"></script>
   <script src="assets/js/course-pro.js"></script>
+  <script src="../assets/js/nicknames.js"></script>
+  <script src="../assets/js/confetti.js"></script>
   <script src="assets/js/questions-pro.js"></script>
   <script src="../assets/js/quiz.js"></script>
   <script>
@@ -61,8 +75,46 @@
     const { tr } = I18N;
     const name = document.getElementById('name');
     name.value = Store.profile.name;
+    if (!name.value) { try { const jn = JSON.parse(localStorage.getItem('jri-progress-v1') || '{}').profile.name; if (jn) { name.value = jn; Store.setProfile({ name: jn }); } } catch (e) { /* niente */ } }
     name.addEventListener('input', () => { Store.setProfile({ name: name.value.trim() }); renderLessons(); });
     const last = COURSE[COURSE.length - 1].id;
+
+    // Classe: stessi dati del corso Junior (segreto del dispositivo e classe sono condivisi)
+    const code = document.getElementById('classCode'), nick = document.getElementById('nickname');
+    const avatarBtn = document.getElementById('avatar'), pick = document.getElementById('avatar-pick'), status = document.getElementById('join-status');
+    const j0 = Sync.joined;
+    code.value = (j0 && j0.code) || Store.profile.classCode || '';
+    nick.value = (j0 && j0.nickname) || '';
+    avatarBtn.textContent = (j0 && j0.avatar) || '📈';
+    if (!nick.value) { const r = randomNickname(); nick.value = r.nickname; avatarBtn.textContent = r.avatar; }
+    document.getElementById('dice').addEventListener('click', () => { const r = randomNickname(); nick.value = r.nickname; avatarBtn.textContent = r.avatar; });
+    pick.innerHTML = AVATARS.map(a => `<button type="button">${a}</button>`).join('');
+    avatarBtn.addEventListener('click', () => { pick.hidden = !pick.hidden; });
+    pick.addEventListener('click', e => { if (e.target.tagName === 'BUTTON') { avatarBtn.textContent = e.target.textContent; pick.hidden = true; } });
+    const ERR = {
+      class_not_found: { it: 'Codice classe non trovato. Controlla con il docente.', en: 'Class code not found. Check with your teacher.' },
+      nickname_taken: { it: 'Questo nickname è già preso in classe: prova con 🎲', en: 'That nickname is taken in your class: try 🎲' },
+      bad_nickname: { it: 'Il nickname deve avere da 3 a 24 caratteri.', en: 'Nickname must be 3 to 24 characters.' },
+      bad_name: { it: 'Scrivi il tuo nome (lo vede solo il docente).', en: 'Write your name (only your teacher sees it).' },
+      offline: { it: 'Server non raggiungibile, riprova più tardi.', en: 'Server unreachable, try again later.' },
+    };
+    function showJoined() {
+      const j = Sync.joined;
+      status.innerHTML = j ? `✅ ${tr({ it: 'Sei nella classe', en: 'You are in class' })} <b>${j.code}</b> ${tr({ it: 'come', en: 'as' })} <b>${j.avatar} ${j.nickname.replace(/</g, '&lt;')}</b> · <a href="../leaderboard.html">${tr({ it: 'Vedi la classifica →', en: 'See the leaderboard →' })}</a>` : '';
+      document.getElementById('join').textContent = j ? tr({ it: 'Aggiorna', en: 'Update' }) : tr({ it: 'Entra in classe', en: 'Join class' });
+    }
+    document.getElementById('join').addEventListener('click', async () => {
+      const b = document.getElementById('join');
+      Store.setProfile({ classCode: code.value.trim().toUpperCase() });
+      b.disabled = true; status.textContent = '⏳';
+      try {
+        const r = await Sync.join({ classCode: code.value, fullName: name.value.trim(), nickname: nick.value.trim(), avatar: avatarBtn.textContent });
+        if (!r.ok) status.textContent = '⚠️ ' + tr(ERR[r.error] || { it: 'Qualcosa non va, riprova.', en: 'Something went wrong, try again.' });
+        else { showJoined(); confetti(80); }
+      } catch (e) { status.textContent = '⚠️ ' + tr(ERR.offline); }
+      b.disabled = false;
+    });
+    showJoined();
 
     function renderLessons() {
       const firstOpen = COURSE.find(l => Store.isUnlocked(l.id) && !Store.isPassed(l.id));
@@ -116,7 +168,7 @@
       });
     });
     renderLessons(); renderReview();
-    I18N.onChange(() => { renderLessons(); renderReview(); if (reviewRunner) reviewRunner.render(); });
+    I18N.onChange(() => { renderLessons(); renderReview(); showJoined(); if (reviewRunner) reviewRunner.render(); });
   })();
   </script>
 </body>
