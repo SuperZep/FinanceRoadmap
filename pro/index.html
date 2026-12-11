@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Investitore Professionale · Professional Investor</title>
+  <meta name="description" content="Corso avanzato di finanza: bilanci, valutazione, obbligazioni, macro, portafoglio, rischio, derivati, alternativi, finanza comportamentale, fisco ed ESG">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="assets/pro.css">
+</head>
+<body>
+  <main>
+    <section class="card hero pro">
+      <span class="mascot" aria-hidden="true">📈</span>
+      <span class="pro-tag">PRO</span>
+      <h1 id="hello"></h1>
+      <p data-it="Il secondo livello, dopo Investitore Junior. 10 moduli tecnici con simulatori (DCF, frontiera efficiente, payoff delle opzioni...), approfondimenti e quiz: superali con l'80% per sbloccare il successivo. Alla fine: progetto, esame e diploma."
+         data-en="The second level, after Junior Investor. 10 technical modules with simulators (DCF, efficient frontier, option payoffs...), deep dives and quizzes: pass each with 80% to unlock the next. At the end: a project, an exam and a diploma."></p>
+      <div class="stats">
+        <div class="stat"><b id="st-coins">0</b><span data-it="monete" data-en="coins"></span></div>
+        <div class="stat"><b id="st-streak">0</b><span data-it="giorni di fila" data-en="day streak"></span></div>
+        <div class="stat"><b id="st-passed">0</b><span data-it="moduli superati" data-en="modules passed"></span></div>
+      </div>
+      <div class="diploma-bar">
+        <div class="lbl"><span>🎓 <span data-it="Verso il diploma Pro" data-en="Towards your Pro diploma"></span></span><span id="dip-count">0/11</span></div>
+        <div class="track"><div id="dip-fill" style="width:0"></div></div>
+        <a id="dip-link" class="btn block" href="diploma.html" hidden data-it="🎓 Il tuo diploma: aprilo e scaricalo" data-en="🎓 Your diploma: open and download it"></a>
+      </div>
+    </section>
+
+    <section class="card" id="profile">
+      <h2 data-it="Chi sei? 👋" data-en="Who are you? 👋"></h2>
+      <label class="field"><span data-it="Il tuo nome (lo vede solo il docente; va anche sul diploma)" data-en="Your name (only your teacher sees it; also used on the diploma)"></span><input id="name" autocomplete="name" maxlength="40"></label>
+      <div class="class-join">
+        <h3>🏆 <span data-it="Classifica della classe" data-en="Class leaderboard"></span></h3>
+        <p class="small muted" data-it="Se sei già entrato in classe nel corso Junior da questo dispositivo, sei già dentro: i moduli Pro si sommano ai tuoi punti." data-en="If you already joined your class in the Junior course on this device, you're already in: Pro modules add to your points."></p>
+        <label class="field"><span data-it="Codice classe (te lo dà il docente)" data-en="Class code (from your teacher)"></span><input id="classCode" maxlength="20" autocapitalize="characters"></label>
+        <label class="field"><span data-it="Nickname in classifica (niente nome vero!)" data-en="Leaderboard nickname (no real name!)"></span>
+          <div class="nick-row"><button type="button" class="avatar-btn" id="avatar" title="Avatar">📈</button><input id="nickname" maxlength="24"><button type="button" class="btn dice" id="dice" title="Nickname a caso / Random nickname">🎲</button></div></label>
+        <div class="avatar-pick" id="avatar-pick" hidden></div>
+        <button class="btn primary block" id="join" data-it="Entra in classe" data-en="Join class"></button>
+        <p class="small" id="join-status" role="status"></p>
+      </div>
+      <p class="small muted" data-it="Consigliato dopo il corso Investitore Junior: diamo per scontati interesse composto, azioni, obbligazioni, ETF e diversificazione." data-en="Recommended after the Junior Investor course: we assume you know compound interest, shares, bonds, ETFs and diversification."></p>
+    </section>
+
+    <section class="card" id="review-card" hidden>
+      <h2>🔁 <span data-it="Il tuo mazzo di ripasso" data-en="Your review deck"></span></h2>
+      <p id="review-text"></p>
+      <div id="review-area"></div>
+      <button class="btn primary block" id="review-start" data-it="Ripassa ora" data-en="Review now"></button>
+    </section>
+
+    <section class="card">
+      <h2 data-it="Il percorso Pro 🗺️" data-en="The Pro path 🗺️"></h2>
+      <div class="path" id="lessons"></div>
+    </section>
+    <p class="small muted center"><a href="../index.html">🐷 <span data-it="Corso Investitore Junior" data-en="Junior Investor course"></span></a></p>
+  </main>
+
+  <script src="assets/js/pro-config.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/sync.js"></script>
+  <script src="../assets/js/header.js"></script>
+  <script src="assets/js/course-pro.js"></script>
+  <script src="../assets/js/nicknames.js"></script>
+  <script src="../assets/js/confetti.js"></script>
+  <script src="assets/js/questions-pro.js"></script>
+  <script src="../assets/js/quiz.js"></script>
+  <script>
+  (function () {
+    const { tr } = I18N;
+    const name = document.getElementById('name');
+    name.value = Store.profile.name;
+    if (!name.value) { try { const jn = JSON.parse(localStorage.getItem('jri-progress-v1') || '{}').profile.name; if (jn) { name.value = jn; Store.setProfile({ name: jn }); } } catch (e) { /* niente */ } }
+    name.addEventListener('input', () => { Store.setProfile({ name: name.value.trim() }); renderLessons(); });
+    const last = COURSE[COURSE.length - 1].id;
+
+    // Classe: stessi dati del corso Junior (segreto del dispositivo e classe sono condivisi)
+    const code = document.getElementById('classCode'), nick = document.getElementById('nickname');
+    const avatarBtn = document.getElementById('avatar'), pick = document.getElementById('avatar-pick'), status = document.getElementById('join-status');
+    const j0 = Sync.joined;
+    code.value = (j0 && j0.code) || Store.profile.classCode || '';
+    nick.value = (j0 && j0.nickname) || '';
+    avatarBtn.textContent = (j0 && j0.avatar) || '📈';
+    if (!nick.value) { const r = randomNickname(); nick.value = r.nickname; avatarBtn.textContent = r.avatar; }
+    document.getElementById('dice').addEventListener('click', () => { const r = randomNickname(); nick.value = r.nickname; avatarBtn.textContent = r.avatar; });
+    pick.innerHTML = AVATARS.map(a => `<button type="button">${a}</button>`).join('');
+    avatarBtn.addEventListener('click', () => { pick.hidden = !pick.hidden; });
+    pick.addEventListener('click', e => { if (e.target.tagName === 'BUTTON') { avatarBtn.textContent = e.target.textContent; pick.hidden = true; } });
+    const ERR = {
+      class_not_found: { it: 'Codice classe non trovato. Controlla con il docente.', en: 'Class code not found. Check with your teacher.' },
+      nickname_taken: { it: 'Questo nickname è già preso in classe: prova con 🎲', en: 'That nickname is taken in your class: try 🎲' },
+      bad_nickname: { it: 'Il nickname deve avere da 3 a 24 caratteri.', en: 'Nickname must be 3 to 24 characters.' },
+      bad_name: { it: 'Scrivi il tuo nome (lo vede solo il docente).', en: 'Write your name (only your teacher sees it).' },
+      offline: { it: 'Server non raggiungibile, riprova più tardi.', en: 'Server unreachable, try again later.' },
+    };
+    function showJoined() {
+      const j = Sync.joined;
+      status.innerHTML = j ? `✅ ${tr({ it: 'Sei nella classe', en: 'You are in class' })} <b>${j.code}</b> ${tr({ it: 'come', en: 'as' })} <b>${j.avatar} ${j.nickname.replace(/</g, '&lt;')}</b> · <a href="../leaderboard.html">${tr({ it: 'Vedi la classifica →', en: 'See the leaderboard →' })}</a>` : '';
+      document.getElementById('join').textContent = j ? tr({ it: 'Aggiorna', en: 'Update' }) : tr({ it: 'Entra in classe', en: 'Join class' });
+    }
+    document.getElementById('join').addEventListener('click', async () => {
+      const b = document.getElementById('join');
+      Store.setProfile({ classCode: code.value.trim().toUpperCase() });
+      b.disabled = true; status.textContent = '⏳';
+      try {
+        const r = await Sync.join({ classCode: code.value, fullName: name.value.trim(), nickname: nick.value.trim(), avatar: avatarBtn.textContent });
+        if (!r.ok) status.textContent = '⚠️ ' + tr(ERR[r.error] || { it: 'Qualcosa non va, riprova.', en: 'Something went wrong, try again.' });
+        else { showJoined(); confetti(80); }
+      } catch (e) { status.textContent = '⚠️ ' + tr(ERR.offline); }
+      b.disabled = false;
+    });
+    showJoined();
+
+    function renderLessons() {
+      const firstOpen = COURSE.find(l => Store.isUnlocked(l.id) && !Store.isPassed(l.id));
+      document.getElementById('lessons').innerHTML = COURSE.map(l => {
+        const passed = Store.isPassed(l.id), unlocked = Store.isUnlocked(l.id);
+        let status, cls = 'node-wrap', badge = '';
+        if (passed) { status = `⭐ ${Store.lesson(l.id).bestPercent}%`; cls += ' passed'; badge = '<span class="check">✅</span>'; }
+        else if (unlocked) { status = tr({ it: 'Inizia!', en: 'Start!' }); cls += ' open'; }
+        else { status = tr({ it: 'Supera il ' + (l.id - 1), en: 'Pass module ' + (l.id - 1) }); cls += ' locked'; badge = '<span class="lock">🔒</span>'; }
+        const tag = l === firstOpen ? `<span class="start-tag">${tr({ it: 'Tocca a te', en: 'Your turn' })}</span>` : '';
+        const label = l.id === last ? tr({ it: 'Esame', en: 'Exam' }) : l.id;
+        const inner = `${tag}<span class="node">${l.icon}${badge}</span>
+          <span class="node-label">${label}. ${tr(l.title)}<span class="s">${status}</span></span>`;
+        return unlocked ? `<a class="${cls}" href="${l.href}">${inner}</a>` : `<div class="${cls}">${inner}</div>`;
+      }).join('');
+      const passedN = COURSE.filter(l => Store.isPassed(l.id)).length;
+      document.getElementById('st-coins').textContent = Store.coins;
+      document.getElementById('st-streak').textContent = Store.streak;
+      document.getElementById('st-passed').textContent = passedN;
+      document.getElementById('dip-count').textContent = `${passedN}/${COURSE.length}`;
+      document.getElementById('dip-fill').style.width = `${(passedN / COURSE.length) * 100}%`;
+      document.getElementById('dip-link').hidden = !Store.isPassed(last);
+      const n = Store.profile.name;
+      document.getElementById('hello').textContent = n
+        ? tr({ it: `Bentornato, ${n}`, en: `Welcome back, ${n}` })
+        : tr({ it: 'Diventa un Investitore Professionale', en: 'Become a Professional Investor' });
+    }
+
+    function renderReview() {
+      const items = Store.deckItems().filter(i => Questions.get(i.qid));
+      document.getElementById('review-card').hidden = !items.length;
+      document.getElementById('review-text').textContent = tr({
+        it: `Hai ${items.length} ${items.length === 1 ? 'domanda' : 'domande'} da ripassare. Ognuna esce dal mazzo quando rispondi giusto 2 volte di fila.`,
+        en: `You have ${items.length} question${items.length === 1 ? '' : 's'} to review. Each one leaves the deck when you get it right twice in a row.`,
+      });
+    }
+    let reviewRunner = null;
+    document.getElementById('review-start').addEventListener('click', () => {
+      const qs = Store.deckItems().map(i => Questions.get(i.qid)).filter(Boolean).slice(0, 5);
+      const area = document.getElementById('review-area');
+      document.getElementById('review-start').hidden = true;
+      area.className = 'card';
+      let learned = 0;
+      reviewRunner = QuizRunner(area, qs, {
+        onAnswer(q, ok) { if (Store.reviewAnswer(q.id, ok)) learned++; },
+        onDone() {
+          area.innerHTML = `<p><strong>${tr({ it: 'Ripasso finito!', en: 'Review done!' })}</strong> ${tr({ it: 'Domande imparate: ', en: 'Questions mastered: ' })}${learned}</p>`;
+          document.getElementById('review-start').hidden = false;
+          reviewRunner = null; renderReview();
+        },
+      });
+    });
+    renderLessons(); renderReview();
+    I18N.onChange(() => { renderLessons(); renderReview(); showJoined(); if (reviewRunner) reviewRunner.render(); });
+  })();
+  </script>
+</body>
+</html>
